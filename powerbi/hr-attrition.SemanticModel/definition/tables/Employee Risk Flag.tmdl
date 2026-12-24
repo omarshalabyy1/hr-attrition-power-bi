@@ -1,0 +1,32 @@
+/// Bridge between Employee and Risk Flag. An employee carries zero to six of the six flags and a flag applies to many employees: a real many-to-many. The only table that filters in both directions.
+table 'Employee Risk Flag'
+	lineageTag: 8d89595b-5b2e-54cf-8dab-6e7d8416cad8
+
+	/// Key of the Employee this row belongs to. Hidden: use the Employee columns instead.
+	column 'Employee Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 533757f0-2981-5ad8-a037-bb549b56c7cb
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+	/// Key of the Risk Flag this row belongs to. Hidden: use the Risk Flag columns instead.
+	column 'Risk Flag Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76465b16-7869-5f4b-baf0-60551b56d1c2
+		summarizeBy: none
+		sourceColumn: Risk Flag Key
+
+	partition 'Employee Risk Flag' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "bridge_employee_risk_flag.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_key", Int64.Type}, {"risk_flag_key", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"employee_key", "Employee Key"}, {"risk_flag_key", "Risk Flag Key"}})
+				in
+				    Renamed

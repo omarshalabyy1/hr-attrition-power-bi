@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+annotation PBI_QueryOrder = ["OutputFolder", "Employee", "Employee Risk Flag", "Risk Flag", "Department", "Job Role", "Education Field", "Education Level", "Marital Status", "Business Travel", "Gender", "Job Level", "Over Time", "Stock Option Level", "Age Band", "Tenure Band", "Income Band", "Rating Scale", "_Measures"]
+
+ref table Employee
+ref table 'Employee Risk Flag'
+ref table 'Risk Flag'
+ref table Department
+ref table 'Job Role'
+ref table 'Education Field'
+ref table 'Education Level'
+ref table 'Marital Status'
+ref table 'Business Travel'
+ref table Gender
+ref table 'Job Level'
+ref table 'Over Time'
+ref table 'Stock Option Level'
+ref table 'Age Band'
+ref table 'Tenure Band'
+ref table 'Income Band'
+ref table 'Rating Scale'
+ref table _Measures
+ref expression OutputFolder

@@ -1,0 +1,33 @@
+/// The four stock option levels. Level 0, no stock options, is one of the six risk flags.
+table 'Stock Option Level'
+	lineageTag: ef6a3e2c-edd8-5e35-a0b6-39bb6d943a2f
+
+	/// Surrogate key of the stock option level.
+	column 'Stock Option Level Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: ae6eb4ff-1158-5523-a206-3e80232ed8de
+		summarizeBy: none
+		sourceColumn: Stock Option Level Key
+
+	/// Stock option level from 0 (none) to 3.
+	column 'Stock Option Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5efeebab-8786-5b87-8a6c-f007e0604e3d
+		sortByColumn: 'Stock Option Level Key'
+		summarizeBy: none
+		sourceColumn: Stock Option Level
+
+	partition 'Stock Option Level' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_stock_option_level.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"stock_option_level_key", Int64.Type}, {"stock_option_level", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"stock_option_level_key", "Stock Option Level Key"}, {"stock_option_level", "Stock Option Level"}})
+				in
+				    Renamed

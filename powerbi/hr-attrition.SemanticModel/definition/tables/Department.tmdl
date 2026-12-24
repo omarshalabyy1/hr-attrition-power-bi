@@ -1,0 +1,31 @@
+/// The three departments. A department has several job roles; Job Role points to it.
+table Department
+	lineageTag: 9da48370-dfe4-551c-8979-02b47370a75a
+
+	/// Surrogate key of the department.
+	column 'Department Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 58d83931-b08c-5159-ab3e-75ba63840959
+		summarizeBy: none
+		sourceColumn: Department Key
+
+	/// The department: Human Resources, R&D or Sales.
+	column Department
+		dataType: string
+		lineageTag: 618bb608-a907-55cc-a74f-c1bd30d72a6e
+		summarizeBy: none
+		sourceColumn: Department
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_department.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"department_key", Int64.Type}, {"department", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"department_key", "Department Key"}, {"department", "Department"}})
+				in
+				    Renamed

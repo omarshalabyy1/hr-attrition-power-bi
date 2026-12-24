@@ -1,0 +1,39 @@
+/// The six warning signs behind the early-warning list. An employee with three or more of them is flagged.
+table 'Risk Flag'
+	lineageTag: cb237fda-03de-5b46-b791-908609e74498
+
+	/// Surrogate key of the risk flag.
+	column 'Risk Flag Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: f87cefd4-d0bd-5dd2-913d-b2da94d693bc
+		summarizeBy: none
+		sourceColumn: Risk Flag Key
+
+	/// Name of the warning sign, for example Overtime or Single.
+	column 'Risk Flag'
+		dataType: string
+		lineageTag: 91b3bd46-625d-56b4-9d5a-95b203bcde77
+		sortByColumn: 'Risk Flag Key'
+		summarizeBy: none
+		sourceColumn: Risk Flag
+
+	/// The rule that gives the flag, in words, for example Works overtime.
+	column 'Risk Flag Rule'
+		dataType: string
+		lineageTag: 161091c7-0493-5470-915e-f3a7a317c30e
+		summarizeBy: none
+		sourceColumn: Risk Flag Rule
+
+	partition 'Risk Flag' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_risk_flag.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"risk_flag_key", Int64.Type}, {"risk_flag", type text}, {"risk_flag_rule", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"risk_flag_key", "Risk Flag Key"}, {"risk_flag", "Risk Flag"}, {"risk_flag_rule", "Risk Flag Rule"}})
+				in
+				    Renamed

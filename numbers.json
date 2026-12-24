@@ -1,0 +1,31 @@
+{
+  "source": "IBM HR Analytics Employee Attrition, 1,470 rows, 35 columns",
+  "table_rows": {
+    "fact_employee": 1470,
+    "bridge_employee_risk_flag": 2686,
+    "dim_risk_flag": 6,
+    "dim_department": 3,
+    "dim_job_role": 11,
+    "dim_education_field": 6,
+    "dim_education_level": 5,
+    "dim_marital_status": 3,
+    "dim_business_travel": 3,
+    "dim_gender": 2,
+    "dim_job_level": 5,
+    "dim_over_time": 2,
+    "dim_stock_option_level": 4,
+    "dim_age_band": 5,
+    "dim_tenure_band": 4,
+    "dim_income_band": 4,
+    "dim_rating_scale": 4
+  },
+  "controls": {
+    "employees": 1470,
+    "leavers": 237,
+    "monthly_income_total": 9559309,
+    "bridge_rows": 2686,
+    "sum_of_flag_counts": 2686,
+    "manager_role_departments": 3,
+    "job_role_rows": 11
+  }
+}

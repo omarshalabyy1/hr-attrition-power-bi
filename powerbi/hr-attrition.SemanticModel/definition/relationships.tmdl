@@ -1,0 +1,89 @@
+relationship d07ca250-78b7-5839-854e-aaf890e76319
+	fromColumn: Employee.'Job Role Key'
+	toColumn: 'Job Role'.'Job Role Key'
+
+relationship 2a6682d7-3e2f-5f73-9c85-b0bb08a49e77
+	fromColumn: 'Job Role'.'Department Key'
+	toColumn: Department.'Department Key'
+
+relationship 8d4b4be4-1b0a-5e30-9d1d-ab787eee25a4
+	fromColumn: Employee.'Education Field Key'
+	toColumn: 'Education Field'.'Education Field Key'
+
+relationship 2432ca22-5e27-5191-9eb4-4f791fce611e
+	fromColumn: Employee.'Education Level Key'
+	toColumn: 'Education Level'.'Education Level Key'
+
+relationship a6df7448-94cc-50cf-b701-01872174eb3d
+	fromColumn: Employee.'Marital Status Key'
+	toColumn: 'Marital Status'.'Marital Status Key'
+
+relationship ef77ee60-c67e-5096-986a-f3ccfae6077f
+	fromColumn: Employee.'Business Travel Key'
+	toColumn: 'Business Travel'.'Business Travel Key'
+
+relationship 9ce2f43e-a256-5009-ba8b-a1932a6ac9e5
+	fromColumn: Employee.'Gender Key'
+	toColumn: Gender.'Gender Key'
+
+relationship 2cfc2bee-4a03-54d4-af2b-88d5483af1a9
+	fromColumn: Employee.'Job Level Key'
+	toColumn: 'Job Level'.'Job Level Key'
+
+relationship 5ae589c5-cd10-53f4-898e-07f7145766d3
+	fromColumn: Employee.'Over Time Key'
+	toColumn: 'Over Time'.'Over Time Key'
+
+relationship 1bbd3bb2-a329-5cbb-9c91-ce8a94c8f530
+	fromColumn: Employee.'Stock Option Level Key'
+	toColumn: 'Stock Option Level'.'Stock Option Level Key'
+
+relationship a3678da8-b7d8-5a3c-9928-d91e16494571
+	fromColumn: Employee.'Age Band Key'
+	toColumn: 'Age Band'.'Age Band Key'
+
+relationship 007f3f60-8670-5dbe-8656-da9e30d3c3ab
+	fromColumn: Employee.'Tenure Band Key'
+	toColumn: 'Tenure Band'.'Tenure Band Key'
+
+relationship 130998ad-b830-5b94-9216-1aaeefbc5411
+	fromColumn: Employee.'Income Band Key'
+	toColumn: 'Income Band'.'Income Band Key'
+
+relationship f7c1756b-8e0c-5736-b5bc-6b101689258f
+	crossFilteringBehavior: bothDirections
+	fromColumn: Employee.'Environment Satisfaction Key'
+	toColumn: 'Rating Scale'.'Rating Key'
+
+relationship f67fcb00-f445-5195-93d2-9160107a4076
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Employee.'Job Satisfaction Key'
+	toColumn: 'Rating Scale'.'Rating Key'
+
+relationship 203f8f61-3510-523e-93cd-2bba30c2b235
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Employee.'Relationship Satisfaction Key'
+	toColumn: 'Rating Scale'.'Rating Key'
+
+relationship e40ae2c8-8e51-5e27-bbb0-427714a876c0
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Employee.'Work Life Balance Key'
+	toColumn: 'Rating Scale'.'Rating Key'
+
+relationship 128d60a9-be26-5886-8f38-719dccfd3ea9
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Employee.'Job Involvement Key'
+	toColumn: 'Rating Scale'.'Rating Key'
+
+relationship 9ef2ebc0-c1cf-5a15-a824-9857095c6ca5
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Employee Risk Flag'.'Employee Key'
+	toColumn: Employee.'Employee Key'
+
+relationship a61e0c17-f6fc-5f71-8a47-c38f76ba4266
+	fromColumn: 'Employee Risk Flag'.'Risk Flag Key'
+	toColumn: 'Risk Flag'.'Risk Flag Key'

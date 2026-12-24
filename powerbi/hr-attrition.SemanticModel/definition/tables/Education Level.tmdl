@@ -1,0 +1,32 @@
+/// The five education levels, in order from Below College (1) to Doctor (5), as the dataset's data dictionary names them.
+table 'Education Level'
+	lineageTag: fe8c644a-2971-598d-bfa9-4a64526799f6
+
+	/// Surrogate key of the education level.
+	column 'Education Level Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 0e7975e8-45aa-511b-b875-905b5feeb79c
+		summarizeBy: none
+		sourceColumn: Education Level Key
+
+	/// Highest education: 1 Below College, 2 College, 3 Bachelor, 4 Master, 5 Doctor.
+	column 'Education Level'
+		dataType: string
+		lineageTag: 9b0bf613-5d7c-5152-bfec-82a650e8c4bc
+		sortByColumn: 'Education Level Key'
+		summarizeBy: none
+		sourceColumn: Education Level
+
+	partition 'Education Level' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_education_level.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"education_level_key", Int64.Type}, {"education_level", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"education_level_key", "Education Level Key"}, {"education_level", "Education Level"}})
+				in
+				    Renamed

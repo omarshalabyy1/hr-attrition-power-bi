@@ -1,0 +1,48 @@
+/// The tenure bands of an employee, derived in the pipeline: 0-2, 3-5, 6-10 and 11+ years at the company. A table rather than a calculated column so the edges are written down once.
+table 'Tenure Band'
+	lineageTag: 4cc56b79-17b4-5cb2-b1ca-30e427ffa9ad
+
+	/// Surrogate key of the tenure band, numbered from the lowest band. Sorts the band label.
+	column 'Tenure Band Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 32b08b87-b0a7-55cc-96ee-0c4abcdd0791
+		summarizeBy: none
+		sourceColumn: Tenure Band Key
+
+	/// The tenure band: 0-2, 3-5, 6-10 and 11+ years at the company.
+	column 'Tenure Band'
+		dataType: string
+		lineageTag: 711d3f2e-3882-52a9-a43d-b3b6aee16204
+		sortByColumn: 'Tenure Band Key'
+		summarizeBy: none
+		sourceColumn: Tenure Band
+
+	/// Lowest value in the band. Both ends are included; the edges are in docs and in analysis/pipeline.py.
+	column 'Lower Bound'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 09e4e13c-41f1-5f5c-84fd-0781d14d8450
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+	/// Highest value in the band (a large number for the open top band). Both ends are included; the edges are in docs and in analysis/pipeline.py.
+	column 'Upper Bound'
+		dataType: int64
+		formatString: #,0
+		lineageTag: dfacaeb8-4e02-598a-a5b4-d57b6cb093da
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+	partition 'Tenure Band' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_tenure_band.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"tenure_band_key", Int64.Type}, {"tenure_band", type text}, {"lower_bound", Int64.Type}, {"upper_bound", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"tenure_band_key", "Tenure Band Key"}, {"tenure_band", "Tenure Band"}, {"lower_bound", "Lower Bound"}, {"upper_bound", "Upper Bound"}})
+				in
+				    Renamed

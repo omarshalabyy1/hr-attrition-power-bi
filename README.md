@@ -102,6 +102,39 @@ RETURN INT ( _OverTime ) + INT ( _Single ) + INT ( _EntryLevel ) + INT ( _NoStoc
 - **SQL check:** [`sql/attrition_by_department.sql`](sql/attrition_by_department.sql) counts leavers per department on the source table (R&D 133, Sales 92, Human Resources 12), matching the report.
 - **Checks:** every number above was recomputed outside Power BI from the model's own tables.
 
+## 🧱 The new Power BI project (PBIP)
+
+A second version of the report sits beside the finished `.pbix`, built from the source with a pipeline and written as files (TMDL model, PBIR report) in [`powerbi/hr-attrition.pbip`](powerbi/hr-attrition.pbip). The `.pbix` above is unchanged. This version has **not been opened in Power BI Desktop yet**: the numbers below come from scripts, not from the report.
+
+![Model view: the Employee fact in the middle, 12 dimensions around it, the rating scale used five times, and the Employee Risk Flag bridge to the six risk flags](docs/model-view.drawio.svg)
+
+| Table | Kind | One row per | Rows |
+|---|---|---|---|
+| `Employee` | Fact | employee (one snapshot, no dates) | 1,470 |
+| `Employee Risk Flag` | Bridge | employee and risk flag that applies | 2,686 |
+| `Risk Flag` | Dimension | risk flag | 6 |
+| `Department` > `Job Role` | Dimensions (hierarchy) | department; department and job role pair | 3; 11 |
+| `Education Field`, `Education Level` | Dimensions | field of study; education level | 6; 5 |
+| `Marital Status`, `Business Travel`, `Gender`, `Over Time` | Dimensions | value | 3, 3, 2, 2 |
+| `Job Level`, `Stock Option Level` | Dimensions | level | 5; 4 |
+| `Age Band`, `Tenure Band`, `Income Band` | Dimensions (derived bands) | band | 5; 4; 4 |
+| `Rating Scale` | Dimension, used five times | score 1 to 4 | 4 |
+| `_Measures` | Measures | 27 measures | |
+
+Why this shape, the grain of each table, the relationships and what was left out (no date, no Unknown member, no second fact) are in [`powerbi/02-model.md`](powerbi/02-model.md). The checks against the source (all 45 README numbers I tested reproduce from the source sheet; the data itself stays outside the repo, see [`data/input/README.md`](data/input/README.md)) are in [`powerbi/06-checks.md`](powerbi/06-checks.md). To rebuild: `python analysis/pipeline.py`, `python analysis/baseline.py --write`, `python powerbi/build_pbip.py`.
+
+![Landing page](docs/screenshots/0-Home.png)
+
+![Overview page: donut, area, combo and bar charts with the company-rate line](docs/screenshots/1-Overview.png)
+
+![Where page: job roles, treemap of fields of study and a table with SVG bars against the company rate](docs/screenshots/2-Where.png)
+
+![Why page: line, column, combo and area charts, and the overtime by job level matrix](docs/screenshots/3-Why.png)
+
+![Outliers page: income against tenure with trend and average lines](docs/screenshots/4-Outliers.png)
+
+![Who is next page: flags combo chart and the call list with flag dots](docs/screenshots/5-Who-is-next.png)
+
 ## ⚠️ Limits
 
 One snapshot with no dates, so there is no true time trend; no exit reasons, so the drivers are correlations, not proven causes; some groups are small (six flags: four people). The next step is monthly HR snapshots and exit-interview reasons, then a pilot of actions 1 and 2 in Sales and Lab Tech.

@@ -1,0 +1,4 @@
+expression OutputFolder = "C:\Users\DELL\GitHub\hr-attrition-power-bi\output\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 881b5dd2-9723-5260-960d-7b853dcf135a
+
+	annotation PBI_ResultType = Text

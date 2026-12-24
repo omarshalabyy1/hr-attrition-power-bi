@@ -1,0 +1,32 @@
+/// The five job levels. Level 1 is one of the six risk flags.
+table 'Job Level'
+	lineageTag: d1637859-d571-5dd2-8fcc-d01a8dfc865c
+
+	/// Surrogate key of the job level.
+	column 'Job Level Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: aa418e37-ebf2-529f-80a9-f56212fa2d3d
+		summarizeBy: none
+		sourceColumn: Job Level Key
+
+	/// Seniority from 1 (entry level) to 5 (most senior).
+	column 'Job Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 949cc102-1426-5a8d-a6c3-90cbe3410491
+		summarizeBy: none
+		sourceColumn: Job Level
+
+	partition 'Job Level' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_job_level.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"job_level_key", Int64.Type}, {"job_level", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"job_level_key", "Job Level Key"}, {"job_level", "Job Level"}})
+				in
+				    Renamed

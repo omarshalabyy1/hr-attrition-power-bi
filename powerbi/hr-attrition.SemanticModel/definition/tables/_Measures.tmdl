@@ -1,0 +1,284 @@
+/// All measures of the model, in display folders. No data.
+table _Measures
+	lineageTag: 5354136f-901b-5661-a5ec-42c644ff0103
+
+	/// Placeholder column that lets the table exist. Hidden.
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: eb240493-a2b9-5ab1-ad73-ad1c5e283374
+		summarizeBy: none
+		sourceColumn: Column1
+
+	/// Number of employees in the current filter: one row of Employee is one employee.
+	measure Headcount =
+			COUNTROWS ( Employee )
+		formatString: #,0
+		displayFolder: Headcount
+		lineageTag: ba7851ff-02fe-5523-b50e-82cbffe4f55f
+
+	/// Employees who left (Attrition Flag is 1).
+	measure Leavers =
+			SUM ( Employee[Attrition Flag] )
+		formatString: #,0
+		displayFolder: Headcount
+		lineageTag: 1f9da597-cb96-5f7d-8c70-8567577f233f
+
+	/// Employees who are still here: headcount minus leavers.
+	measure 'Active Employees' =
+			VAR _Headcount = [Headcount]
+			VAR _Leavers = [Leavers]
+			RETURN
+			    _Headcount - _Leavers
+		formatString: #,0
+		displayFolder: Headcount
+		lineageTag: fe0bc2d7-2d89-537c-990e-7843416d766f
+
+	/// Leavers divided by headcount for whatever is selected. A rate lets groups of different sizes be compared.
+	measure 'Attrition Rate %' =
+			VAR _Leavers = [Leavers]
+			VAR _Headcount = [Headcount]
+			RETURN
+			    DIVIDE ( _Leavers, _Headcount )
+		formatString: 0.0%
+		displayFolder: Attrition
+		lineageTag: c5e9a609-0c8a-5fc2-b0ed-779613032bee
+
+	/// The attrition rate of the whole company, whatever is selected. The line to compare any group with.
+	measure 'Company Attrition Rate %' =
+			CALCULATE ( [Attrition Rate %], REMOVEFILTERS () )
+		formatString: 0.0%
+		displayFolder: Attrition
+		lineageTag: 56668450-2e6c-584e-99c5-0a7e5d7f3b5c
+
+	/// Attrition rate of employees who work overtime.
+	measure 'Overtime Attrition Rate %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    'Over Time'[Over Time] = "Yes"
+			)
+		formatString: 0.0%
+		displayFolder: Attrition
+		lineageTag: 0ddd074a-77b9-513a-9141-0c16c74297bd
+
+	/// Attrition rate of employees who do not work overtime.
+	measure 'No Overtime Attrition Rate %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    'Over Time'[Over Time] = "No"
+			)
+		formatString: 0.0%
+		displayFolder: Attrition
+		lineageTag: c3c0b406-02cc-5fb7-bfef-97ebdcad86dd
+
+	/// Share of all leavers who had two years or less at the company: how much of the loss happens early.
+	measure 'Early Tenure Leavers %' =
+			VAR _EarlyLeavers =
+			    CALCULATE ( [Leavers], Employee[Years At Company] <= 2 )
+			VAR _AllLeavers = [Leavers]
+			RETURN
+			    DIVIDE ( _EarlyLeavers, _AllLeavers )
+		formatString: 0.0%
+		displayFolder: Attrition
+		lineageTag: 351c7789-bb1f-51ff-bae9-ed2b2f7790d5
+
+	/// Average monthly income of the employees selected. The data does not say which currency.
+	measure 'Average Monthly Income' =
+			AVERAGE ( Employee[Monthly Income] )
+		formatString: #,0
+		displayFolder: Pay
+		lineageTag: 832e0430-21cd-5821-a300-9b7d7cd5138e
+
+	/// How much more per month stayers earn than leavers, on average.
+	measure 'Income Gap Stayers vs Leavers' =
+			VAR _Stayers =
+			    CALCULATE ( AVERAGE ( Employee[Monthly Income] ), Employee[Attrition Flag] = 0 )
+			VAR _Leavers =
+			    CALCULATE ( AVERAGE ( Employee[Monthly Income] ), Employee[Attrition Flag] = 1 )
+			RETURN
+			    _Stayers - _Leavers
+		formatString: #,0
+		displayFolder: Pay
+		lineageTag: 33e56c20-982b-5801-a063-8fea4a984373
+
+	/// The 1.5 x IQR line for monthly income: Q3 plus 1.5 times (Q3 minus Q1). Worked out for the employees selected, so a slicer moves it.
+	measure 'Income Outlier Threshold' =
+			VAR _Q1 = PERCENTILE.INC ( Employee[Monthly Income], 0.25 )
+			VAR _Q3 = PERCENTILE.INC ( Employee[Monthly Income], 0.75 )
+			RETURN
+			    _Q3 + 1.5 * ( _Q3 - _Q1 )
+		formatString: #,0
+		displayFolder: Pay
+		lineageTag: 6de89241-3ae6-5224-bf0c-380699e5abea
+
+	/// Employees who earn more than the income outlier line.
+	measure 'Income Outliers Count' =
+			VAR _Threshold = [Income Outlier Threshold]
+			RETURN
+			    CALCULATE ( [Headcount], Employee[Monthly Income] > _Threshold )
+		formatString: #,0
+		displayFolder: Pay
+		lineageTag: 8fcdb1b9-f58b-57bc-a59f-d28bfec7f23d
+
+	/// Attrition rate of the employees above the income outlier line.
+	measure 'Income Outliers Attrition %' =
+			VAR _Threshold = [Income Outlier Threshold]
+			RETURN
+			    CALCULATE ( [Attrition Rate %], Employee[Monthly Income] > _Threshold )
+		formatString: 0.0%
+		displayFolder: Pay
+		lineageTag: b23baa09-b702-51de-8716-903b85bff5ea
+
+	/// Average years at the company.
+	measure 'Average Years At Company' =
+			AVERAGE ( Employee[Years At Company] )
+		formatString: #,0.0
+		displayFolder: Tenure
+		lineageTag: 3ad75559-f6e5-5400-b9b7-2b15538030fd
+
+	/// The 1.5 x IQR line for years at the company. Worked out for the employees selected.
+	measure 'Tenure Outlier Threshold' =
+			VAR _Q1 = PERCENTILE.INC ( Employee[Years At Company], 0.25 )
+			VAR _Q3 = PERCENTILE.INC ( Employee[Years At Company], 0.75 )
+			RETURN
+			    _Q3 + 1.5 * ( _Q3 - _Q1 )
+		formatString: #,0.0
+		displayFolder: Tenure
+		lineageTag: 571a7553-1517-544a-b8a4-365a7a02acdf
+
+	/// Employees with more years at the company than the tenure outlier line.
+	measure 'Tenure Outliers Count' =
+			VAR _Threshold = [Tenure Outlier Threshold]
+			RETURN
+			    CALCULATE ( [Headcount], Employee[Years At Company] > _Threshold )
+		formatString: #,0
+		displayFolder: Tenure
+		lineageTag: 7ea6e5b9-b253-5f55-95a8-e63787fae08f
+
+	/// Attrition rate of the employees above the tenure outlier line.
+	measure 'Tenure Outliers Attrition %' =
+			VAR _Threshold = [Tenure Outlier Threshold]
+			RETURN
+			    CALCULATE ( [Attrition Rate %], Employee[Years At Company] > _Threshold )
+		formatString: 0.0%
+		displayFolder: Tenure
+		lineageTag: 5a1da847-5c1a-5b37-8070-d4b76609c7e1
+
+	/// Current employees who carry three or more of the six risk flags: the early-warning list.
+	measure 'High-Risk Active Employees' =
+			CALCULATE (
+			    [Headcount],
+			    Employee[Attrition Flag] = 0,
+			    Employee[Risk Flag Count] >= 3
+			)
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: 51a3e610-0773-5584-b344-b535c6fd16cf
+
+	/// Everyone, leavers included, who carries three or more of the six risk flags.
+	measure 'High-Risk Employees' =
+			CALCULATE ( [Headcount], Employee[Risk Flag Count] >= 3 )
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: bd939278-7fbd-5630-a160-793e082f9d8e
+
+	/// Of everyone with three or more flags, the share who have already left: the proof that the flags work.
+	measure 'High-Risk Attrition %' =
+			VAR _Left = CALCULATE ( [Leavers], Employee[Risk Flag Count] >= 3 )
+			VAR _All = [High-Risk Employees]
+			RETURN
+			    DIVIDE ( _Left, _All )
+		formatString: 0.0%
+		displayFolder: Risk
+		lineageTag: 7724a0f2-3fea-57db-8e32-55b68ddf4667
+
+	/// Attrition rate by Rating Scale read as the environment satisfaction score. Uses the active relationship.
+	measure 'Environment Satisfaction Attrition %' =
+			[Attrition Rate %]
+		formatString: 0.0%
+		displayFolder: Ratings
+		lineageTag: 2289de6c-0f93-5e39-98e2-ab560cb2e61c
+
+	/// Attrition rate by Rating Scale read as the job satisfaction score. Switches to the inactive relationship with USERELATIONSHIP.
+	measure 'Job Satisfaction Attrition %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    USERELATIONSHIP ( Employee[Job Satisfaction Key], 'Rating Scale'[Rating Key] )
+			)
+		formatString: 0.0%
+		displayFolder: Ratings
+		lineageTag: 7a856d3e-e078-5109-ba43-87e40bb6ea88
+
+	/// Attrition rate by Rating Scale read as the relationship satisfaction score. Switches to the inactive relationship with USERELATIONSHIP.
+	measure 'Relationship Satisfaction Attrition %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    USERELATIONSHIP ( Employee[Relationship Satisfaction Key], 'Rating Scale'[Rating Key] )
+			)
+		formatString: 0.0%
+		displayFolder: Ratings
+		lineageTag: b5576c0e-b00d-53aa-95b0-329ef52c0919
+
+	/// Attrition rate by Rating Scale read as the work-life balance score. Switches to the inactive relationship with USERELATIONSHIP.
+	measure 'Work Life Balance Attrition %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    USERELATIONSHIP ( Employee[Work Life Balance Key], 'Rating Scale'[Rating Key] )
+			)
+		formatString: 0.0%
+		displayFolder: Ratings
+		lineageTag: f8a90356-98e3-591e-bf70-37a312621185
+
+	/// Attrition rate by Rating Scale read as the job involvement score. Switches to the inactive relationship with USERELATIONSHIP.
+	measure 'Job Involvement Attrition %' =
+			CALCULATE (
+			    [Attrition Rate %],
+			    USERELATIONSHIP ( Employee[Job Involvement Key], 'Rating Scale'[Rating Key] )
+			)
+		formatString: 0.0%
+		displayFolder: Ratings
+		lineageTag: 8573b286-6b0d-558e-8df5-8f67efcbcda6
+
+	/// Attrition rate as a bar, red above the company rate, with a mark at the company rate.
+	measure 'Attrition Bar SVG' =
+			VAR _rate = [Attrition Rate %]
+			VAR _company = [Company Attrition Rate %]
+			VAR _bar = ROUND ( MIN ( DIVIDE ( _rate, 0.45 ), 1 ) * 110, 0 )
+			VAR _mark = ROUND ( MIN ( DIVIDE ( _company, 0.45 ), 1 ) * 110, 0 )
+			VAR _fill = IF ( _rate > _company, "%23DC2626", "%232563EB" )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _rate ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14'><rect x='0' y='3' width='110' height='8' rx='4' fill='%23E5E7EB'/><rect x='0' y='3' width='"
+			            & _bar & "' height='8' rx='4' fill='" & _fill & "'/><rect x='" & _mark & "' y='0' width='2' height='14' fill='%230E1630'/></svg>"
+			    )
+		dataCategory: ImageUrl
+		displayFolder: SVG
+		lineageTag: 05d54f5f-31ed-5181-88a2-876260ec3143
+
+	/// Six dots, one filled per risk flag the employee carries.
+	measure 'Risk Flag Dots SVG' =
+			VAR _flags = SELECTEDVALUE ( Employee[Risk Flag Count] )
+			VAR _dots =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 6 ),
+			        "<circle cx='" & ( [Value] * 12 - 6 ) & "' cy='7' r='5' fill='" & IF ( [Value] <= _flags, "%23DC2626", "%23E5E7EB" ) & "'/>",
+			        "",
+			        [Value]
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _flags ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='74' height='14'>" & _dots & "</svg>"
+			    )
+		dataCategory: ImageUrl
+		displayFolder: SVG
+		lineageTag: 50a44f8a-d122-5624-be03-3610bf8bd245
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table ( type table [Column1 = text], {} )
+				in
+				    Source

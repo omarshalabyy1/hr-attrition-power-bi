@@ -1,0 +1,32 @@
+/// How often employees travel for work, from none to frequent.
+table 'Business Travel'
+	lineageTag: c698bda0-7649-57f3-bde6-cb3661f78805
+
+	/// Surrogate key of the business travel.
+	column 'Business Travel Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 0887a39f-38a1-53b4-ab3e-59107758b6fa
+		summarizeBy: none
+		sourceColumn: Business Travel Key
+
+	/// How often the employee travels for work: Non-Travel, Travel Rarely or Travel Frequently.
+	column 'Business Travel'
+		dataType: string
+		lineageTag: 412ea984-1ce6-5d48-8702-34bbace2cbbb
+		sortByColumn: 'Business Travel Key'
+		summarizeBy: none
+		sourceColumn: Business Travel
+
+	partition 'Business Travel' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_business_travel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"business_travel_key", Int64.Type}, {"business_travel", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"business_travel_key", "Business Travel Key"}, {"business_travel", "Business Travel"}})
+				in
+				    Renamed

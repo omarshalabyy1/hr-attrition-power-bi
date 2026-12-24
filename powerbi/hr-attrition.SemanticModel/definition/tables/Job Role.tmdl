@@ -1,0 +1,40 @@
+/// The job roles, each in its department (Department > Job Role). Employee points to the job role; the department follows from it.
+table 'Job Role'
+	lineageTag: 0f0c2daf-4605-5b70-9b8e-cfe275cae3dc
+
+	/// Surrogate key of the department and job role pair.
+	column 'Job Role Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 86c64854-78db-5897-ab7a-6b16c14bf41d
+		summarizeBy: none
+		sourceColumn: Job Role Key
+
+	/// Key of the Department this row belongs to. Hidden: use the Department columns instead.
+	column 'Department Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 98c757a4-3425-5386-890e-b815dd1c216f
+		summarizeBy: none
+		sourceColumn: Department Key
+
+	/// The job title, for example Sales Representative. Manager appears in all three departments, so the key is the pair, not the title: a chart by Job Role adds the three Manager rows together.
+	column 'Job Role'
+		dataType: string
+		lineageTag: b93abc1e-2942-59a9-82f5-f99b822e4242
+		summarizeBy: none
+		sourceColumn: Job Role
+
+	partition 'Job Role' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_job_role.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"job_role_key", Int64.Type}, {"department_key", Int64.Type}, {"job_role", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"job_role_key", "Job Role Key"}, {"department_key", "Department Key"}, {"job_role", "Job Role"}})
+				in
+				    Renamed

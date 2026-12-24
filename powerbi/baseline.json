@@ -1,0 +1,578 @@
+{
+  "employees": 1470,
+  "leavers": 237,
+  "active": 1233,
+  "attrition_rate_pct": 16.1224,
+  "by_department": {
+    "Human Resources": {
+      "employees": 63,
+      "leavers": 12,
+      "rate_pct": 19.0476
+    },
+    "R&D": {
+      "employees": 961,
+      "leavers": 133,
+      "rate_pct": 13.8398
+    },
+    "Sales": {
+      "employees": 446,
+      "leavers": 92,
+      "rate_pct": 20.6278
+    }
+  },
+  "department_share_of_staff_pct": {
+    "Human Resources": 4.29,
+    "R&D": 65.37,
+    "Sales": 30.34
+  },
+  "by_job_role": {
+    "Healthcare Representative": {
+      "employees": 131,
+      "leavers": 9,
+      "rate_pct": 6.8702
+    },
+    "Human Resources": {
+      "employees": 52,
+      "leavers": 12,
+      "rate_pct": 23.0769
+    },
+    "Laboratory Technician": {
+      "employees": 259,
+      "leavers": 62,
+      "rate_pct": 23.9382
+    },
+    "Manager": {
+      "employees": 102,
+      "leavers": 5,
+      "rate_pct": 4.902
+    },
+    "Manufacturing Director": {
+      "employees": 145,
+      "leavers": 10,
+      "rate_pct": 6.8966
+    },
+    "Research Director": {
+      "employees": 80,
+      "leavers": 2,
+      "rate_pct": 2.5
+    },
+    "Research Scientist": {
+      "employees": 292,
+      "leavers": 47,
+      "rate_pct": 16.0959
+    },
+    "Sales Executive": {
+      "employees": 326,
+      "leavers": 57,
+      "rate_pct": 17.4847
+    },
+    "Sales Representative": {
+      "employees": 83,
+      "leavers": 33,
+      "rate_pct": 39.759
+    }
+  },
+  "by_department_and_role": {
+    "Human Resources / Human Resources": {
+      "employees": 52,
+      "leavers": 12,
+      "rate_pct": 23.0769
+    },
+    "Human Resources / Manager": {
+      "employees": 11,
+      "leavers": 0,
+      "rate_pct": 0.0
+    },
+    "R&D / Healthcare Representative": {
+      "employees": 131,
+      "leavers": 9,
+      "rate_pct": 6.8702
+    },
+    "R&D / Laboratory Technician": {
+      "employees": 259,
+      "leavers": 62,
+      "rate_pct": 23.9382
+    },
+    "R&D / Manager": {
+      "employees": 54,
+      "leavers": 3,
+      "rate_pct": 5.5556
+    },
+    "R&D / Manufacturing Director": {
+      "employees": 145,
+      "leavers": 10,
+      "rate_pct": 6.8966
+    },
+    "R&D / Research Director": {
+      "employees": 80,
+      "leavers": 2,
+      "rate_pct": 2.5
+    },
+    "R&D / Research Scientist": {
+      "employees": 292,
+      "leavers": 47,
+      "rate_pct": 16.0959
+    },
+    "Sales / Manager": {
+      "employees": 37,
+      "leavers": 2,
+      "rate_pct": 5.4054
+    },
+    "Sales / Sales Executive": {
+      "employees": 326,
+      "leavers": 57,
+      "rate_pct": 17.4847
+    },
+    "Sales / Sales Representative": {
+      "employees": 83,
+      "leavers": 33,
+      "rate_pct": 39.759
+    }
+  },
+  "by_overtime": {
+    "No": {
+      "employees": 1054,
+      "leavers": 110,
+      "rate_pct": 10.4364
+    },
+    "Yes": {
+      "employees": 416,
+      "leavers": 127,
+      "rate_pct": 30.5288
+    }
+  },
+  "overtime_share_of_staff_pct": 28.3,
+  "overtime_share_of_leavers_pct": 53.59,
+  "overtime_attrition_pct": 30.5288,
+  "no_overtime_attrition_pct": 10.4364,
+  "by_tenure_band": {
+    "0-2": {
+      "employees": 342,
+      "leavers": 102,
+      "rate_pct": 29.8246
+    },
+    "11+": {
+      "employees": 246,
+      "leavers": 20,
+      "rate_pct": 8.1301
+    },
+    "3-5": {
+      "employees": 434,
+      "leavers": 60,
+      "rate_pct": 13.8249
+    },
+    "6-10": {
+      "employees": 448,
+      "leavers": 55,
+      "rate_pct": 12.2768
+    }
+  },
+  "first_two_years": {
+    "employees": 342,
+    "leavers": 102,
+    "attrition_pct": 29.8246,
+    "share_of_all_leavers_pct": 43.04
+  },
+  "by_job_level": {
+    "1": {
+      "employees": 543,
+      "leavers": 143,
+      "rate_pct": 26.3352
+    },
+    "2": {
+      "employees": 534,
+      "leavers": 52,
+      "rate_pct": 9.7378
+    },
+    "3": {
+      "employees": 218,
+      "leavers": 32,
+      "rate_pct": 14.6789
+    },
+    "4": {
+      "employees": 106,
+      "leavers": 5,
+      "rate_pct": 4.717
+    },
+    "5": {
+      "employees": 69,
+      "leavers": 5,
+      "rate_pct": 7.2464
+    }
+  },
+  "overtime_and_level_1": {
+    "employees": 156,
+    "leavers": 82,
+    "rate_pct": 52.5641
+  },
+  "by_marital_status": {
+    "Divorced": {
+      "employees": 327,
+      "leavers": 33,
+      "rate_pct": 10.0917
+    },
+    "Married": {
+      "employees": 673,
+      "leavers": 84,
+      "rate_pct": 12.4814
+    },
+    "Single": {
+      "employees": 470,
+      "leavers": 120,
+      "rate_pct": 25.5319
+    }
+  },
+  "marital_share_of_leavers_pct": {
+    "Divorced": 13.92,
+    "Married": 35.44,
+    "Single": 50.63
+  },
+  "by_education_field": {
+    "Human Resources": {
+      "employees": 27,
+      "leavers": 7,
+      "rate_pct": 25.9259
+    },
+    "Life Sciences": {
+      "employees": 606,
+      "leavers": 89,
+      "rate_pct": 14.6865
+    },
+    "Marketing": {
+      "employees": 159,
+      "leavers": 35,
+      "rate_pct": 22.0126
+    },
+    "Medical": {
+      "employees": 464,
+      "leavers": 63,
+      "rate_pct": 13.5776
+    },
+    "Other": {
+      "employees": 82,
+      "leavers": 11,
+      "rate_pct": 13.4146
+    },
+    "Technical Degree": {
+      "employees": 132,
+      "leavers": 32,
+      "rate_pct": 24.2424
+    }
+  },
+  "by_business_travel": {
+    "Non-Travel": {
+      "employees": 150,
+      "leavers": 12,
+      "rate_pct": 8.0
+    },
+    "Travel Frequently": {
+      "employees": 277,
+      "leavers": 69,
+      "rate_pct": 24.9097
+    },
+    "Travel Rarely": {
+      "employees": 1043,
+      "leavers": 156,
+      "rate_pct": 14.9569
+    }
+  },
+  "by_gender": {
+    "Female": {
+      "employees": 588,
+      "leavers": 87,
+      "rate_pct": 14.7959
+    },
+    "Male": {
+      "employees": 882,
+      "leavers": 150,
+      "rate_pct": 17.0068
+    }
+  },
+  "by_job_involvement": {
+    "1": {
+      "employees": 83,
+      "leavers": 28,
+      "rate_pct": 33.7349
+    },
+    "2": {
+      "employees": 375,
+      "leavers": 71,
+      "rate_pct": 18.9333
+    },
+    "3": {
+      "employees": 868,
+      "leavers": 125,
+      "rate_pct": 14.4009
+    },
+    "4": {
+      "employees": 144,
+      "leavers": 13,
+      "rate_pct": 9.0278
+    }
+  },
+  "by_stock_option_level": {
+    "0": {
+      "employees": 631,
+      "leavers": 154,
+      "rate_pct": 24.4057
+    },
+    "1": {
+      "employees": 596,
+      "leavers": 56,
+      "rate_pct": 9.396
+    },
+    "2": {
+      "employees": 158,
+      "leavers": 12,
+      "rate_pct": 7.5949
+    },
+    "3": {
+      "employees": 85,
+      "leavers": 15,
+      "rate_pct": 17.6471
+    }
+  },
+  "by_income_band": {
+    "10k+": {
+      "employees": 281,
+      "leavers": 25,
+      "rate_pct": 8.8968
+    },
+    "3-6k": {
+      "employees": 519,
+      "leavers": 66,
+      "rate_pct": 12.7168
+    },
+    "6-10k": {
+      "employees": 275,
+      "leavers": 33,
+      "rate_pct": 12.0
+    },
+    "<3k": {
+      "employees": 395,
+      "leavers": 113,
+      "rate_pct": 28.6076
+    }
+  },
+  "by_age_band": {
+    "18-25": {
+      "employees": 123,
+      "leavers": 44,
+      "rate_pct": 35.7724
+    },
+    "26-35": {
+      "employees": 606,
+      "leavers": 116,
+      "rate_pct": 19.1419
+    },
+    "36-45": {
+      "employees": 468,
+      "leavers": 43,
+      "rate_pct": 9.188
+    },
+    "46-55": {
+      "employees": 226,
+      "leavers": 26,
+      "rate_pct": 11.5044
+    },
+    "56+": {
+      "employees": 47,
+      "leavers": 8,
+      "rate_pct": 17.0213
+    }
+  },
+  "by_environment_satisfaction": {
+    "1": {
+      "employees": 284,
+      "leavers": 72,
+      "rate_pct": 25.3521
+    },
+    "2": {
+      "employees": 287,
+      "leavers": 43,
+      "rate_pct": 14.9826
+    },
+    "3": {
+      "employees": 453,
+      "leavers": 62,
+      "rate_pct": 13.6865
+    },
+    "4": {
+      "employees": 446,
+      "leavers": 60,
+      "rate_pct": 13.4529
+    }
+  },
+  "by_job_satisfaction": {
+    "1": {
+      "employees": 289,
+      "leavers": 66,
+      "rate_pct": 22.8374
+    },
+    "2": {
+      "employees": 280,
+      "leavers": 46,
+      "rate_pct": 16.4286
+    },
+    "3": {
+      "employees": 442,
+      "leavers": 73,
+      "rate_pct": 16.5158
+    },
+    "4": {
+      "employees": 459,
+      "leavers": 52,
+      "rate_pct": 11.329
+    }
+  },
+  "by_relationship_satisfaction": {
+    "1": {
+      "employees": 276,
+      "leavers": 57,
+      "rate_pct": 20.6522
+    },
+    "2": {
+      "employees": 303,
+      "leavers": 45,
+      "rate_pct": 14.8515
+    },
+    "3": {
+      "employees": 459,
+      "leavers": 71,
+      "rate_pct": 15.4684
+    },
+    "4": {
+      "employees": 432,
+      "leavers": 64,
+      "rate_pct": 14.8148
+    }
+  },
+  "by_work_life_balance": {
+    "1": {
+      "employees": 80,
+      "leavers": 25,
+      "rate_pct": 31.25
+    },
+    "2": {
+      "employees": 344,
+      "leavers": 58,
+      "rate_pct": 16.8605
+    },
+    "3": {
+      "employees": 893,
+      "leavers": 127,
+      "rate_pct": 14.2217
+    },
+    "4": {
+      "employees": 153,
+      "leavers": 27,
+      "rate_pct": 17.6471
+    }
+  },
+  "mean_income_stayers": 6832.74,
+  "mean_income_leavers": 4787.09,
+  "income_gap": 2045.65,
+  "by_flag_count": {
+    "0": {
+      "employees": 285,
+      "leavers": 13,
+      "rate_pct": 4.5614
+    },
+    "1": {
+      "employees": 377,
+      "leavers": 25,
+      "rate_pct": 6.6313
+    },
+    "2": {
+      "employees": 354,
+      "leavers": 40,
+      "rate_pct": 11.2994
+    },
+    "3": {
+      "employees": 267,
+      "leavers": 64,
+      "rate_pct": 23.97
+    },
+    "4": {
+      "employees": 139,
+      "leavers": 58,
+      "rate_pct": 41.7266
+    },
+    "5": {
+      "employees": 44,
+      "leavers": 33,
+      "rate_pct": 75.0
+    },
+    "6": {
+      "employees": 4,
+      "leavers": 4,
+      "rate_pct": 100.0
+    }
+  },
+  "with_three_or_more_flags": {
+    "employees": 454,
+    "leavers": 159,
+    "left_pct": 35.02
+  },
+  "at_risk_now": 295,
+  "by_flag": {
+    "Overtime": {
+      "employees": 416,
+      "leavers": 127,
+      "rate_pct": 30.5288
+    },
+    "Single": {
+      "employees": 470,
+      "leavers": 120,
+      "rate_pct": 25.5319
+    },
+    "Job level 1": {
+      "employees": 543,
+      "leavers": 143,
+      "rate_pct": 26.3352
+    },
+    "No stock options": {
+      "employees": 631,
+      "leavers": 154,
+      "rate_pct": 24.4057
+    },
+    "Two years or less at the company": {
+      "employees": 342,
+      "leavers": 102,
+      "rate_pct": 29.8246
+    },
+    "Low environment satisfaction": {
+      "employees": 284,
+      "leavers": 72,
+      "rate_pct": 25.3521
+    }
+  },
+  "bridge_rows": 2686,
+  "income_outliers": {
+    "q1": 2911.0,
+    "q3": 8379.0,
+    "threshold": 16581.0,
+    "count": 114,
+    "leavers": 5,
+    "rate_pct": 4.386,
+    "levels": [
+      4,
+      5
+    ]
+  },
+  "tenure_outliers": {
+    "q1": 3.0,
+    "q3": 9.0,
+    "threshold": 18.0,
+    "count": 104,
+    "leavers": 10,
+    "rate_pct": 9.6154,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

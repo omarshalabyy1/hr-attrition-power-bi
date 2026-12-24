@@ -1,0 +1,31 @@
+/// The six fields of study.
+table 'Education Field'
+	lineageTag: ee6418a1-0cc8-52ac-b127-88f583f3b482
+
+	/// Surrogate key of the education field.
+	column 'Education Field Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 55f9746a-7a42-5e91-8146-d8182bc4f52b
+		summarizeBy: none
+		sourceColumn: Education Field Key
+
+	/// Field of study, for example Life Sciences or Medical.
+	column 'Education Field'
+		dataType: string
+		lineageTag: a62ffd58-5126-559a-a4c5-2407a0c4aa2b
+		summarizeBy: none
+		sourceColumn: Education Field
+
+	partition 'Education Field' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_education_field.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"education_field_key", Int64.Type}, {"education_field", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"education_field_key", "Education Field Key"}, {"education_field", "Education Field"}})
+				in
+				    Renamed

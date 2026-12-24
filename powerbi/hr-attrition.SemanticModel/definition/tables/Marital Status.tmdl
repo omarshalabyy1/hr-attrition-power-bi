@@ -1,0 +1,31 @@
+/// The three marital statuses. Single is one of the six risk flags.
+table 'Marital Status'
+	lineageTag: 40f282bd-8fd6-554d-a1c6-d4896e824f2b
+
+	/// Surrogate key of the marital status.
+	column 'Marital Status Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: d1826893-54c9-5534-a566-62d97be5211b
+		summarizeBy: none
+		sourceColumn: Marital Status Key
+
+	/// Divorced, Married or Single.
+	column 'Marital Status'
+		dataType: string
+		lineageTag: 3d9e86a8-7420-5f40-9653-5f3c314d3539
+		summarizeBy: none
+		sourceColumn: Marital Status
+
+	partition 'Marital Status' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_marital_status.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"marital_status_key", Int64.Type}, {"marital_status", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"marital_status_key", "Marital Status Key"}, {"marital_status", "Marital Status"}})
+				in
+				    Renamed

@@ -1,0 +1,227 @@
+/// The employee fact: one row per employee with the keys of every dimension, the leaver flag, the risk flag count and the numbers (age, income, years at the company). Keys and the raw flag are hidden; use the measures.
+table Employee
+	lineageTag: e1584ea6-3fa6-5fe8-b7d2-d018524b561f
+
+	/// Surrogate key of the employee, 1 to 1,470 in the order of the employee number.
+	column 'Employee Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 884d449b-3464-5b28-a96e-6b77732786e6
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+	/// The employee number as the source gives it (1 to 2,068 with gaps, never repeated). A degenerate dimension: it has no table of its own.
+	column 'Employee Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fb1de1a-2923-51a4-817c-f25e1a1223f1
+		summarizeBy: none
+		sourceColumn: Employee Number
+
+	/// Key of the Job Role this row belongs to. Hidden: use the Job Role columns instead.
+	column 'Job Role Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4741d113-fae9-52ed-b3ba-62c71dc03247
+		summarizeBy: none
+		sourceColumn: Job Role Key
+
+	/// Key of the Education Field this row belongs to. Hidden: use the Education Field columns instead.
+	column 'Education Field Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d0ec0eb-bf06-5adc-b937-4aa2f5fcf65a
+		summarizeBy: none
+		sourceColumn: Education Field Key
+
+	/// Key of the Education Level this row belongs to. Hidden: use the Education Level columns instead.
+	column 'Education Level Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 88388843-499f-573a-be0d-2259c0a910c6
+		summarizeBy: none
+		sourceColumn: Education Level Key
+
+	/// Key of the Marital Status this row belongs to. Hidden: use the Marital Status columns instead.
+	column 'Marital Status Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aaa953d5-e7bb-50df-8c38-b6fd189520c8
+		summarizeBy: none
+		sourceColumn: Marital Status Key
+
+	/// Key of the Business Travel this row belongs to. Hidden: use the Business Travel columns instead.
+	column 'Business Travel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4130aab5-2103-5684-a847-0e46d469e4a1
+		summarizeBy: none
+		sourceColumn: Business Travel Key
+
+	/// Key of the Gender this row belongs to. Hidden: use the Gender columns instead.
+	column 'Gender Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dad4d32c-817f-523e-830c-f5ad6052d303
+		summarizeBy: none
+		sourceColumn: Gender Key
+
+	/// Key of the Job Level this row belongs to. Hidden: use the Job Level columns instead.
+	column 'Job Level Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab27a1fa-93f8-5005-9180-7c0ab91642aa
+		summarizeBy: none
+		sourceColumn: Job Level Key
+
+	/// Key of the Over Time this row belongs to. Hidden: use the Over Time columns instead.
+	column 'Over Time Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 287c74a3-55eb-5f3b-beca-2a9eb76769dc
+		summarizeBy: none
+		sourceColumn: Over Time Key
+
+	/// Key of the Stock Option Level this row belongs to. Hidden: use the Stock Option Level columns instead.
+	column 'Stock Option Level Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d4082ba-e4ac-5ab8-94d5-949bb1a29743
+		summarizeBy: none
+		sourceColumn: Stock Option Level Key
+
+	/// Key of the Age Band this row belongs to. Hidden: use the Age Band columns instead.
+	column 'Age Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d03507a-6d94-58fe-b5f8-05979a9dc19d
+		summarizeBy: none
+		sourceColumn: Age Band Key
+
+	/// Key of the Tenure Band this row belongs to. Hidden: use the Tenure Band columns instead.
+	column 'Tenure Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8cbf24fa-e243-58ae-b5e0-4b45c16d6ca2
+		summarizeBy: none
+		sourceColumn: Tenure Band Key
+
+	/// Key of the Income Band this row belongs to. Hidden: use the Income Band columns instead.
+	column 'Income Band Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab779a61-7beb-5d43-94c5-4ccb5c067c29
+		summarizeBy: none
+		sourceColumn: Income Band Key
+
+	/// Score 1 to 4 of the employee for environment satisfaction: the key of the Rating Scale row. Active relationship.
+	column 'Environment Satisfaction Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63ec5bb6-e55e-5781-a613-1b844f8c9fc2
+		summarizeBy: none
+		sourceColumn: Environment Satisfaction Key
+
+	/// Score 1 to 4 of the employee for job satisfaction: the key of the Rating Scale row. Inactive relationship, used by a measure with USERELATIONSHIP. Hidden: use Rating Scale.
+	column 'Job Satisfaction Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25cd6727-8af2-5abe-8aa0-279d4a33f166
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Key
+
+	/// Score 1 to 4 of the employee for relationship satisfaction: the key of the Rating Scale row. Inactive relationship, used by a measure with USERELATIONSHIP. Hidden: use Rating Scale.
+	column 'Relationship Satisfaction Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eea42306-6458-5f71-a02c-a866b71c2886
+		summarizeBy: none
+		sourceColumn: Relationship Satisfaction Key
+
+	/// Score 1 to 4 of the employee for work life balance: the key of the Rating Scale row. Inactive relationship, used by a measure with USERELATIONSHIP. Hidden: use Rating Scale.
+	column 'Work Life Balance Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1082b5eb-ca17-5075-884b-ea45e0907d47
+		summarizeBy: none
+		sourceColumn: Work Life Balance Key
+
+	/// Score 1 to 4 of the employee for job involvement: the key of the Rating Scale row. Inactive relationship, used by a measure with USERELATIONSHIP. Hidden: use Rating Scale.
+	column 'Job Involvement Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17009a09-1c60-548c-b3e3-953aab68ce89
+		summarizeBy: none
+		sourceColumn: Job Involvement Key
+
+	/// 1 if the employee left (Attrition is Yes in the source), 0 if still here. Summed by the Leavers measure.
+	column 'Attrition Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa896e5b-2342-5377-8e04-0be8874c37fe
+		summarizeBy: none
+		sourceColumn: Attrition Flag
+
+	/// How many of the six risk flags the employee carries, 0 to 6. It equals the employee's rows in Employee Risk Flag (the pipeline stops if not).
+	column 'Risk Flag Count'
+		dataType: int64
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: e24b8645-806e-5267-8c18-5f1f8bae63fd
+		summarizeBy: none
+		sourceColumn: Risk Flag Count
+
+	/// Age in years.
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: f4235e71-205f-5344-a39b-04157c466ede
+		summarizeBy: none
+		sourceColumn: Age
+
+	/// Monthly income. The data does not say which currency.
+	column 'Monthly Income'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f4596d11-269a-5f9b-bdb5-6923ebbc2829
+		summarizeBy: none
+		sourceColumn: Monthly Income
+
+	/// Years at the company: the tenure. Tenure Band groups it.
+	column 'Years At Company'
+		dataType: int64
+		formatString: 0
+		lineageTag: afe887f0-ed1f-563d-9ae0-752ad195333f
+		summarizeBy: none
+		sourceColumn: Years At Company
+
+	partition Employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "fact_employee.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_key", Int64.Type}, {"employee_number", Int64.Type}, {"job_role_key", Int64.Type}, {"education_field_key", Int64.Type}, {"education_level_key", Int64.Type}, {"marital_status_key", Int64.Type}, {"business_travel_key", Int64.Type}, {"gender_key", Int64.Type}, {"job_level_key", Int64.Type}, {"over_time_key", Int64.Type}, {"stock_option_level_key", Int64.Type}, {"age_band_key", Int64.Type}, {"tenure_band_key", Int64.Type}, {"income_band_key", Int64.Type}, {"environment_satisfaction_key", Int64.Type}, {"job_satisfaction_key", Int64.Type}, {"relationship_satisfaction_key", Int64.Type}, {"work_life_balance_key", Int64.Type}, {"job_involvement_key", Int64.Type}, {"attrition_flag", Int64.Type}, {"risk_flag_count", Int64.Type}, {"age", Int64.Type}, {"monthly_income", Int64.Type}, {"years_at_company", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"employee_key", "Employee Key"}, {"employee_number", "Employee Number"}, {"job_role_key", "Job Role Key"}, {"education_field_key", "Education Field Key"}, {"education_level_key", "Education Level Key"}, {"marital_status_key", "Marital Status Key"}, {"business_travel_key", "Business Travel Key"}, {"gender_key", "Gender Key"}, {"job_level_key", "Job Level Key"}, {"over_time_key", "Over Time Key"}, {"stock_option_level_key", "Stock Option Level Key"}, {"age_band_key", "Age Band Key"}, {"tenure_band_key", "Tenure Band Key"}, {"income_band_key", "Income Band Key"}, {"environment_satisfaction_key", "Environment Satisfaction Key"}, {"job_satisfaction_key", "Job Satisfaction Key"}, {"relationship_satisfaction_key", "Relationship Satisfaction Key"}, {"work_life_balance_key", "Work Life Balance Key"}, {"job_involvement_key", "Job Involvement Key"}, {"attrition_flag", "Attrition Flag"}, {"risk_flag_count", "Risk Flag Count"}, {"age", "Age"}, {"monthly_income", "Monthly Income"}, {"years_at_company", "Years At Company"}})
+				in
+				    Renamed

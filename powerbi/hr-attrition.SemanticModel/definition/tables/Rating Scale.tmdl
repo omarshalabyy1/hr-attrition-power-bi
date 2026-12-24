@@ -1,0 +1,40 @@
+/// One shared 1 to 4 scale used five times by Employee (role-playing): environment satisfaction (active), job satisfaction, relationship satisfaction, work-life balance and job involvement (inactive).
+table 'Rating Scale'
+	lineageTag: e7c9e1a9-c700-5cdb-82ef-3d99e083d3ee
+
+	/// Surrogate key of the rating, equal to the score 1 to 4.
+	column 'Rating Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 0ea1e17a-0e2d-5876-bf95-0555f916654d
+		summarizeBy: none
+		sourceColumn: Rating Key
+
+	/// The score, 1 (lowest) to 4 (highest).
+	column Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: b105aec6-ae98-58f9-84d7-333792ccf6b3
+		summarizeBy: none
+		sourceColumn: Rating
+
+	/// The score with its word: 1 Low, 2 Medium, 3 High, 4 Very High. The words are the data dictionary's for the satisfaction and involvement scores; work-life balance uses the same four steps.
+	column 'Rating Label'
+		dataType: string
+		lineageTag: acf75ff5-a2a1-5136-86e3-8f79be6712cb
+		sortByColumn: 'Rating Key'
+		summarizeBy: none
+		sourceColumn: Rating Label
+
+	partition 'Rating Scale' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_rating_scale.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rating_key", Int64.Type}, {"rating", Int64.Type}, {"rating_label", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"rating_key", "Rating Key"}, {"rating", "Rating"}, {"rating_label", "Rating Label"}})
+				in
+				    Renamed

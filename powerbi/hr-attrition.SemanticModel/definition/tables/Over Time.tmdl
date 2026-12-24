@@ -1,0 +1,32 @@
+/// Overtime yes or no. Overtime is one of the six risk flags.
+table 'Over Time'
+	lineageTag: 104ddffb-2474-549a-8263-b64da55747e6
+
+	/// Surrogate key of the over time.
+	column 'Over Time Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 2b664bf7-d73f-5aa8-a435-677924818826
+		summarizeBy: none
+		sourceColumn: Over Time Key
+
+	/// Yes if the employee works overtime, otherwise No.
+	column 'Over Time'
+		dataType: string
+		lineageTag: 5ddff256-985f-5b69-a11e-f1fce30c18a1
+		sortByColumn: 'Over Time Key'
+		summarizeBy: none
+		sourceColumn: Over Time
+
+	partition 'Over Time' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_over_time.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"over_time_key", Int64.Type}, {"over_time", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"over_time_key", "Over Time Key"}, {"over_time", "Over Time"}})
+				in
+				    Renamed

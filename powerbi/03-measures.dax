@@ -1,0 +1,200 @@
+// Every measure of the model. Written by build_pbip.py from powerbi/measures.py; edit that file, not this one.
+// DAX has not been run in an engine: the values to expect are in 06-checks.md.
+
+// ===== Display folder: Headcount
+
+// Number of employees in the current filter: one row of Employee is one employee. Format: #,0
+Headcount =
+COUNTROWS ( Employee )
+
+// Employees who left (Attrition Flag is 1). Format: #,0
+Leavers =
+SUM ( Employee[Attrition Flag] )
+
+// Employees who are still here: headcount minus leavers. Format: #,0
+Active Employees =
+VAR _Headcount = [Headcount]
+VAR _Leavers = [Leavers]
+RETURN
+    _Headcount - _Leavers
+
+// ===== Display folder: Attrition
+
+// Leavers divided by headcount for whatever is selected. A rate lets groups of different sizes be compared. Format: 0.0%
+Attrition Rate % =
+VAR _Leavers = [Leavers]
+VAR _Headcount = [Headcount]
+RETURN
+    DIVIDE ( _Leavers, _Headcount )
+
+// The attrition rate of the whole company, whatever is selected. The line to compare any group with. Format: 0.0%
+Company Attrition Rate % =
+CALCULATE ( [Attrition Rate %], REMOVEFILTERS () )
+
+// Attrition rate of employees who work overtime. Format: 0.0%
+Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    'Over Time'[Over Time] = "Yes"
+)
+
+// Attrition rate of employees who do not work overtime. Format: 0.0%
+No Overtime Attrition Rate % =
+CALCULATE (
+    [Attrition Rate %],
+    'Over Time'[Over Time] = "No"
+)
+
+// Share of all leavers who had two years or less at the company: how much of the loss happens early. Format: 0.0%
+Early Tenure Leavers % =
+VAR _EarlyLeavers =
+    CALCULATE ( [Leavers], Employee[Years At Company] <= 2 )
+VAR _AllLeavers = [Leavers]
+RETURN
+    DIVIDE ( _EarlyLeavers, _AllLeavers )
+
+// ===== Display folder: Pay
+
+// Average monthly income of the employees selected. The data does not say which currency. Format: #,0
+Average Monthly Income =
+AVERAGE ( Employee[Monthly Income] )
+
+// How much more per month stayers earn than leavers, on average. Format: #,0
+Income Gap Stayers vs Leavers =
+VAR _Stayers =
+    CALCULATE ( AVERAGE ( Employee[Monthly Income] ), Employee[Attrition Flag] = 0 )
+VAR _Leavers =
+    CALCULATE ( AVERAGE ( Employee[Monthly Income] ), Employee[Attrition Flag] = 1 )
+RETURN
+    _Stayers - _Leavers
+
+// The 1.5 x IQR line for monthly income: Q3 plus 1.5 times (Q3 minus Q1). Worked out for the employees selected, so a slicer moves it. Format: #,0
+Income Outlier Threshold =
+VAR _Q1 = PERCENTILE.INC ( Employee[Monthly Income], 0.25 )
+VAR _Q3 = PERCENTILE.INC ( Employee[Monthly Income], 0.75 )
+RETURN
+    _Q3 + 1.5 * ( _Q3 - _Q1 )
+
+// Employees who earn more than the income outlier line. Format: #,0
+Income Outliers Count =
+VAR _Threshold = [Income Outlier Threshold]
+RETURN
+    CALCULATE ( [Headcount], Employee[Monthly Income] > _Threshold )
+
+// Attrition rate of the employees above the income outlier line. Format: 0.0%
+Income Outliers Attrition % =
+VAR _Threshold = [Income Outlier Threshold]
+RETURN
+    CALCULATE ( [Attrition Rate %], Employee[Monthly Income] > _Threshold )
+
+// ===== Display folder: Tenure
+
+// Average years at the company. Format: #,0.0
+Average Years At Company =
+AVERAGE ( Employee[Years At Company] )
+
+// The 1.5 x IQR line for years at the company. Worked out for the employees selected. Format: #,0.0
+Tenure Outlier Threshold =
+VAR _Q1 = PERCENTILE.INC ( Employee[Years At Company], 0.25 )
+VAR _Q3 = PERCENTILE.INC ( Employee[Years At Company], 0.75 )
+RETURN
+    _Q3 + 1.5 * ( _Q3 - _Q1 )
+
+// Employees with more years at the company than the tenure outlier line. Format: #,0
+Tenure Outliers Count =
+VAR _Threshold = [Tenure Outlier Threshold]
+RETURN
+    CALCULATE ( [Headcount], Employee[Years At Company] > _Threshold )
+
+// Attrition rate of the employees above the tenure outlier line. Format: 0.0%
+Tenure Outliers Attrition % =
+VAR _Threshold = [Tenure Outlier Threshold]
+RETURN
+    CALCULATE ( [Attrition Rate %], Employee[Years At Company] > _Threshold )
+
+// ===== Display folder: Risk
+
+// Current employees who carry three or more of the six risk flags: the early-warning list. Format: #,0
+High-Risk Active Employees =
+CALCULATE (
+    [Headcount],
+    Employee[Attrition Flag] = 0,
+    Employee[Risk Flag Count] >= 3
+)
+
+// Everyone, leavers included, who carries three or more of the six risk flags. Format: #,0
+High-Risk Employees =
+CALCULATE ( [Headcount], Employee[Risk Flag Count] >= 3 )
+
+// Of everyone with three or more flags, the share who have already left: the proof that the flags work. Format: 0.0%
+High-Risk Attrition % =
+VAR _Left = CALCULATE ( [Leavers], Employee[Risk Flag Count] >= 3 )
+VAR _All = [High-Risk Employees]
+RETURN
+    DIVIDE ( _Left, _All )
+
+// ===== Display folder: Ratings
+
+// Attrition rate by Rating Scale read as the environment satisfaction score. Uses the active relationship. Format: 0.0%
+Environment Satisfaction Attrition % =
+[Attrition Rate %]
+
+// Attrition rate by Rating Scale read as the job satisfaction score. Switches to the inactive relationship with USERELATIONSHIP. Format: 0.0%
+Job Satisfaction Attrition % =
+CALCULATE (
+    [Attrition Rate %],
+    USERELATIONSHIP ( Employee[Job Satisfaction Key], 'Rating Scale'[Rating Key] )
+)
+
+// Attrition rate by Rating Scale read as the relationship satisfaction score. Switches to the inactive relationship with USERELATIONSHIP. Format: 0.0%
+Relationship Satisfaction Attrition % =
+CALCULATE (
+    [Attrition Rate %],
+    USERELATIONSHIP ( Employee[Relationship Satisfaction Key], 'Rating Scale'[Rating Key] )
+)
+
+// Attrition rate by Rating Scale read as the work-life balance score. Switches to the inactive relationship with USERELATIONSHIP. Format: 0.0%
+Work Life Balance Attrition % =
+CALCULATE (
+    [Attrition Rate %],
+    USERELATIONSHIP ( Employee[Work Life Balance Key], 'Rating Scale'[Rating Key] )
+)
+
+// Attrition rate by Rating Scale read as the job involvement score. Switches to the inactive relationship with USERELATIONSHIP. Format: 0.0%
+Job Involvement Attrition % =
+CALCULATE (
+    [Attrition Rate %],
+    USERELATIONSHIP ( Employee[Job Involvement Key], 'Rating Scale'[Rating Key] )
+)
+
+// ===== Display folder: SVG
+
+// Attrition rate as a bar, red above the company rate, with a mark at the company rate.
+Attrition Bar SVG =
+VAR _rate = [Attrition Rate %]
+VAR _company = [Company Attrition Rate %]
+VAR _bar = ROUND ( MIN ( DIVIDE ( _rate, 0.45 ), 1 ) * 110, 0 )
+VAR _mark = ROUND ( MIN ( DIVIDE ( _company, 0.45 ), 1 ) * 110, 0 )
+VAR _fill = IF ( _rate > _company, "%23DC2626", "%232563EB" )
+RETURN
+    IF (
+        NOT ISBLANK ( _rate ),
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14'><rect x='0' y='3' width='110' height='8' rx='4' fill='%23E5E7EB'/><rect x='0' y='3' width='"
+            & _bar & "' height='8' rx='4' fill='" & _fill & "'/><rect x='" & _mark & "' y='0' width='2' height='14' fill='%230E1630'/></svg>"
+    )
+
+// Six dots, one filled per risk flag the employee carries.
+Risk Flag Dots SVG =
+VAR _flags = SELECTEDVALUE ( Employee[Risk Flag Count] )
+VAR _dots =
+    CONCATENATEX (
+        GENERATESERIES ( 1, 6 ),
+        "<circle cx='" & ( [Value] * 12 - 6 ) & "' cy='7' r='5' fill='" & IF ( [Value] <= _flags, "%23DC2626", "%23E5E7EB" ) & "'/>",
+        "",
+        [Value]
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _flags ),
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='74' height='14'>" & _dots & "</svg>"
+    )

@@ -1,0 +1,256 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 699.2,
+            "y": 225.0
+          },
+          "nodeIndex": "Employee",
+          "nodeLineageTag": "e1584ea6-3fa6-5fe8-b7d2-d018524b561f",
+          "size": {
+            "height": 688,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 966.0,
+            "y": 1350.0
+          },
+          "nodeIndex": "Employee Risk Flag",
+          "nodeLineageTag": "8d89595b-5b2e-54cf-8dab-6e7d8416cad8",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1251.2,
+            "y": 1515.0
+          },
+          "nodeIndex": "Risk Flag",
+          "nodeLineageTag": "cb237fda-03de-5b46-b791-908609e74498",
+          "size": {
+            "height": 142,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 55.2,
+            "y": 240.0
+          },
+          "nodeIndex": "Department",
+          "nodeLineageTag": "9da48370-dfe4-551c-8979-02b47370a75a",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 225.0
+          },
+          "nodeIndex": "Job Role",
+          "nodeLineageTag": "0f0c2daf-4605-5b70-9b8e-cfe275cae3dc",
+          "size": {
+            "height": 142,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 411.0
+          },
+          "nodeIndex": "Education Field",
+          "nodeLineageTag": "ee6418a1-0cc8-52ac-b127-88f583f3b482",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 567.0
+          },
+          "nodeIndex": "Education Level",
+          "nodeLineageTag": "fe8c644a-2971-598d-bfa9-4a64526799f6",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 723.0
+          },
+          "nodeIndex": "Marital Status",
+          "nodeLineageTag": "40f282bd-8fd6-554d-a1c6-d4896e824f2b",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 879.0
+          },
+          "nodeIndex": "Business Travel",
+          "nodeLineageTag": "c698bda0-7649-57f3-bde6-cb3661f78805",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 1035.0
+          },
+          "nodeIndex": "Gender",
+          "nodeLineageTag": "5da8de57-f2be-5c6f-87da-6947089ed923",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 225.0
+          },
+          "nodeIndex": "Job Level",
+          "nodeLineageTag": "d1637859-d571-5dd2-8fcc-d01a8dfc865c",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 369.0
+          },
+          "nodeIndex": "Over Time",
+          "nodeLineageTag": "104ddffb-2474-549a-8263-b64da55747e6",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 513.0
+          },
+          "nodeIndex": "Stock Option Level",
+          "nodeLineageTag": "ef6a3e2c-edd8-5e35-a0b6-39bb6d943a2f",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 657.0
+          },
+          "nodeIndex": "Age Band",
+          "nodeLineageTag": "b1bb0192-2d12-53d9-ad06-ceae844293d5",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 891.0
+          },
+          "nodeIndex": "Tenure Band",
+          "nodeLineageTag": "4cc56b79-17b4-5cb2-b1ca-30e427ffa9ad",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1168.4,
+            "y": 1125.0
+          },
+          "nodeIndex": "Income Band",
+          "nodeLineageTag": "500c2ef8-6fc3-53c1-bf6e-06a2257444a7",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 386.4,
+            "y": 1350.0
+          },
+          "nodeIndex": "Rating Scale",
+          "nodeLineageTag": "e7c9e1a9-c700-5cdb-82ef-3d99e083d3ee",
+          "size": {
+            "height": 142,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 55.2,
+            "y": 1350.0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "5354136f-901b-5661-a5ec-42c644ff0103",
+          "size": {
+            "height": 90,
+            "width": 234
+          },
+          "zIndex": 18
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

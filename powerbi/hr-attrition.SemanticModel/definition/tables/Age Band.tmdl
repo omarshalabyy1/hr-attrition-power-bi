@@ -1,0 +1,48 @@
+/// The age bands of an employee, derived in the pipeline: 18-25, 26-35, 36-45, 46-55 and 56+. A table rather than a calculated column so the edges are written down once.
+table 'Age Band'
+	lineageTag: b1bb0192-2d12-53d9-ad06-ceae844293d5
+
+	/// Surrogate key of the age band, numbered from the lowest band. Sorts the band label.
+	column 'Age Band Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 98c5550f-52b6-53e7-8abc-a7237e390f4b
+		summarizeBy: none
+		sourceColumn: Age Band Key
+
+	/// The age band: 18-25, 26-35, 36-45, 46-55 and 56+.
+	column 'Age Band'
+		dataType: string
+		lineageTag: 89a5a0fd-88e5-5072-ab4b-9c5b54446714
+		sortByColumn: 'Age Band Key'
+		summarizeBy: none
+		sourceColumn: Age Band
+
+	/// Lowest value in the band. Both ends are included; the edges are in docs and in analysis/pipeline.py.
+	column 'Lower Bound'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c4678887-b11d-57a6-8ac9-44c05c642b9b
+		summarizeBy: none
+		sourceColumn: Lower Bound
+
+	/// Highest value in the band (a large number for the open top band). Both ends are included; the edges are in docs and in analysis/pipeline.py.
+	column 'Upper Bound'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c2e1694-3001-5a4b-98df-866267832c20
+		summarizeBy: none
+		sourceColumn: Upper Bound
+
+	partition 'Age Band' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_age_band.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"age_band_key", Int64.Type}, {"age_band", type text}, {"lower_bound", Int64.Type}, {"upper_bound", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"age_band_key", "Age Band Key"}, {"age_band", "Age Band"}, {"lower_bound", "Lower Bound"}, {"upper_bound", "Upper Bound"}})
+				in
+				    Renamed

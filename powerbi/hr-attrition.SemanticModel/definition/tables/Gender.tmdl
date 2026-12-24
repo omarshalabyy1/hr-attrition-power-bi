@@ -1,0 +1,31 @@
+/// The two genders in the data.
+table Gender
+	lineageTag: 5da8de57-f2be-5c6f-87da-6947089ed923
+
+	/// Surrogate key of the gender.
+	column 'Gender Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 3b939bce-e54f-5f7a-b25e-408a5fae5b7f
+		summarizeBy: none
+		sourceColumn: Gender Key
+
+	/// Female or Male.
+	column Gender
+		dataType: string
+		lineageTag: 347bd22f-2f3f-5cfb-9f2b-febf1e44aed0
+		summarizeBy: none
+		sourceColumn: Gender
+
+	partition Gender = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_gender.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"gender_key", Int64.Type}, {"gender", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"gender_key", "Gender Key"}, {"gender", "Gender"}})
+				in
+				    Renamed

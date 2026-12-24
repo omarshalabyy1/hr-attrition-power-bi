@@ -1,0 +1,2 @@
+database 'hr-attrition'
+	compatibilityLevel: 1601

@@ -4,7 +4,6 @@
     "fact_employee": 1470,
     "bridge_employee_risk_flag": 2686,
     "dim_risk_flag": 6,
-    "dim_department": 3,
     "dim_job_role": 11,
     "dim_education_field": 6,
     "dim_education_level": 5,

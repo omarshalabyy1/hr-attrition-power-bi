@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Department"
+                      "Entity": "Job Role"
                     }
                   },
                   "Property": "Department"
                 }
               },
-              "queryRef": "Department.Department",
+              "queryRef": "Job Role.Department",
               "nativeQueryRef": "Department"
             },
             {

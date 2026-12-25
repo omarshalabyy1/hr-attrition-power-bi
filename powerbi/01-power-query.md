@@ -40,26 +40,14 @@ in
     Renamed
 ```
 
-## Department
-
-```m
-let
-    Source = Csv.Document(File.Contents(OutputFolder & "dim_department.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {{"department_key", Int64.Type}, {"department", type text}}, "en-US"),
-    Renamed = Table.RenameColumns(Typed, {{"department_key", "Department Key"}, {"department", "Department"}})
-in
-    Renamed
-```
-
 ## Job Role
 
 ```m
 let
     Source = Csv.Document(File.Contents(OutputFolder & "dim_job_role.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {{"job_role_key", Int64.Type}, {"department_key", Int64.Type}, {"job_role", type text}}, "en-US"),
-    Renamed = Table.RenameColumns(Typed, {{"job_role_key", "Job Role Key"}, {"department_key", "Department Key"}, {"job_role", "Job Role"}})
+    Typed = Table.TransformColumnTypes(Promoted, {{"job_role_key", Int64.Type}, {"department", type text}, {"job_role", type text}}, "en-US"),
+    Renamed = Table.RenameColumns(Typed, {{"job_role_key", "Job Role Key"}, {"department", "Department"}, {"job_role", "Job Role"}})
 in
     Renamed
 ```

@@ -2,7 +2,7 @@
 
 **Process and grain (M1).** One business process: the state of each employee in one snapshot. `Employee`: one row per employee (1,470), with the leaver flag, the risk flag count and the numbers. The data has no dates, so there is no event and no second fact. `Employee Risk Flag`: one row per employee and risk flag that applies (a bridge, not a fact).
 
-![Data model: Employee in the middle, dimensions on both sides, the rating scale and the risk flag bridge below; 20 relationships](../docs/model-view.drawio.svg)
+![Data model: Employee in the middle, dimensions on both sides, the rating scale and the risk flag bridge below; 19 relationships](../docs/model-view.drawio.svg)
 
 The diagram is `docs/model-view.drawio.svg` (editable in app.diagrams.net). `diagramLayout.json` opens Model view in the same arrangement, the fact in the middle, dimensions around it.
 
@@ -13,7 +13,6 @@ The diagram is `docs/model-view.drawio.svg` (editable in app.diagrams.net). `dia
 | `Employee` | Fact | One row per employee in the one snapshot (a snapshot fact: the data has no dates). | 1,470 |
 | `Employee Risk Flag` | Bridge | One row per employee and risk flag that applies to them (zero to six rows per employee). | 2,686 |
 | `Risk Flag` | Dimension | One row per risk flag (six). | 6 |
-| `Department` | Dimension | One row per department (three). | 3 |
 | `Job Role` | Dimension | One row per department and job role pair (eleven: nine titles, with Manager in three departments). | 11 |
 | `Education Field` | Dimension | One row per field of study (six). | 6 |
 | `Education Level` | Dimension | One row per education level (five). | 5 |
@@ -29,16 +28,15 @@ The diagram is `docs/model-view.drawio.svg` (editable in app.diagrams.net). `dia
 | `Rating Scale` | Dimension | One row per score on the 1 to 4 scale (four). | 4 |
 | `_Measures` | Measures | No rows: holds the measures only. | |
 
-17 data tables and `_Measures` (27 measures, display folders: Headcount, Attrition, Pay, Tenure, Risk, Ratings). Row counts are the ones the pipeline wrote to `numbers.json`.
+16 data tables and `_Measures` (27 measures, display folders: Headcount, Attrition, Pay, Tenure, Risk, Ratings). Row counts are the ones the pipeline wrote to `numbers.json`.
 
 ## Relationships
 
-20 relationships: 16 active and 4 inactive. All many to one. All filter from the one side to the many side except one: `Employee Risk Flag` to `Employee` also filters back (both directions).
+19 relationships: 15 active and 4 inactive. All many to one. All filter from the one side to the many side except one: `Employee Risk Flag` to `Employee` also filters back (both directions).
 
 | From (many) | To (one) | Cardinality | Direction | Active |
 |---|---|---|---|---|
 | `Employee`[Job Role Key] | `Job Role`[Job Role Key] | many to one | single, one to many | yes |
-| `Job Role`[Department Key] | `Department`[Department Key] | many to one | single, one to many | yes |
 | `Employee`[Education Field Key] | `Education Field`[Education Field Key] | many to one | single, one to many | yes |
 | `Employee`[Education Level Key] | `Education Level`[Education Level Key] | many to one | single, one to many | yes |
 | `Employee`[Marital Status Key] | `Marital Status`[Marital Status Key] | many to one | single, one to many | yes |
@@ -58,11 +56,11 @@ The diagram is `docs/model-view.drawio.svg` (editable in app.diagrams.net). `dia
 | `Employee Risk Flag`[Employee Key] | `Employee`[Employee Key] | many to one | both (bridge only) | yes |
 | `Employee Risk Flag`[Risk Flag Key] | `Risk Flag`[Risk Flag Key] | many to one | single, one to many | yes |
 
-Filter paths: a filter on a department reaches `Job Role` and from there `Employee`; any other dimension reaches `Employee` directly. A filter on `Risk Flag` reaches `Employee Risk Flag` and, through the both-directions relationship, the employees who carry the flag. No two tables are joined by two active paths: `Department` reaches `Employee` only through `Job Role`, and `Risk Flag` reaches it only through the bridge.
+Filter paths: every dimension is one hop from `Employee` (department is a column of `Job Role`). A filter on `Risk Flag` reaches `Employee Risk Flag` and, through the both-directions relationship, the employees who carry the flag. No two tables are joined by two active paths, and `Risk Flag` reaches `Employee` only through the bridge.
 
 ## Hierarchy: Department > Job Role (M4)
 
-Each job role sits in one department except **Manager, which is in all 3 departments** (checked in the source). So `Job Role` is keyed on the department and role pair (11 rows, nine titles) and points to `Department`; `Employee` points to the job role and the department follows. A chart by `Job Role` groups the three Manager rows by their text, so it still shows one Manager bar. A chain of two hops, no more.
+Each job role sits in one department except **Manager, which is in all 3 departments** (checked in the source). So `Job Role` is keyed on the department and role pair (11 rows, nine titles) and carries `Department` as a column; `Employee` points to the job role. A chart by `Job Role` groups the three Manager rows by their text, so it still shows one Manager bar. One dimension, one hop.
 
 ## The bridge: Employee Risk Flag (M6)
 
@@ -95,8 +93,7 @@ The model is built from the IBM HR Analytics sheet named in `HR_SOURCE` or in th
 | `Employee` | 20 | 3 |
 | `Employee Risk Flag` | 0 | 0 |
 | `Risk Flag` | 0 | 1 |
-| `Department` | 0 | 8 |
-| `Job Role` | 0 | 3 |
+| `Job Role` | 0 | 9 |
 | `Education Field` | 0 | 1 |
 | `Education Level` | 0 | 1 |
 | `Marital Status` | 0 | 1 |
@@ -115,7 +112,7 @@ A table with 0 and 0 would have to go. `Employee Risk Flag` has no measure and n
 
 ## Trade-off
 
-The old model had one fact and seven dimensions. This one has 17 tables and 20 relationships, so department and job role are two hops from the fact instead of one, and the flag question needs a bridge with a both-directions relationship. The gain is that every attribute is defined once with a description, the bands and flags are written down, and the flag question can be asked per flag. No speed claim is made: nothing was timed, and the data is small (1,470 rows).
+The old model had one fact and seven dimensions. This one has 16 tables and 19 relationships, and the department name repeats on the eleven `Job Role` rows so that it is one hop from the fact. The flag question needs a bridge with a both-directions relationship. The gain is that every attribute is defined once with a description, the bands and flags are written down, and the flag question can be asked per flag. No speed claim is made: nothing was timed, and the data is small (1,470 rows).
 
 ## Tables
 
@@ -169,23 +166,14 @@ The six warning signs behind the early-warning list. An employee with three or m
 | Risk Flag | string |  | Name of the warning sign, for example Overtime or Single. |
 | Risk Flag Rule | string |  | The rule that gives the flag, in words, for example Works overtime. |
 
-### Department
-
-The three departments. A department has several job roles; Job Role points to it.
-
-| Column | Type | Hidden | Description |
-|---|---|---|---|
-| Department Key | int64 | yes | Surrogate key of the department. |
-| Department | string |  | The department: Human Resources, R&D or Sales. |
-
 ### Job Role
 
-The job roles, each in its department (Department > Job Role). Employee points to the job role; the department follows from it.
+The job roles, each with its department (Department > Job Role). Employee points to the job role, so department is one hop from the fact.
 
 | Column | Type | Hidden | Description |
 |---|---|---|---|
 | Job Role Key | int64 | yes | Surrogate key of the department and job role pair. |
-| Department Key | int64 | yes | Key of the Department this row belongs to. Hidden: use the Department columns instead. |
+| Department | string |  | The department of the role: Human Resources, R&D or Sales. |
 | Job Role | string |  | The job title, for example Sales Representative. Manager appears in all three departments, so the key is the pair, not the title: a chart by Job Role adds the three Manager rows together. |
 
 ### Education Field

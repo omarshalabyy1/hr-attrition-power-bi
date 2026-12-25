@@ -19,15 +19,14 @@ INK, MUTED, LINE = "#0B1220", "#475569", "#475569"
 TYPES = {"int64": "int", "string": "text", "dateTime": "date", "double": "decimal", "decimal": "decimal", "boolean": "bool"}
 FONT = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 13)
 
-# top-left corner of every table: fact in the middle, the six dimensions that describe a person on the left (Department beside Job Role),
+# top-left corner of every table: fact in the middle, the six dimensions that describe a person on the left (Job Role carries the department),
 # the six small scales and bands on the right, the rating scale (five roles) below left, bridge and Risk Flag below right.
-POS = {"Employee": (760, 150), "Department": (60, 160), "Job Role": (420, 150), "Education Field": (420, 274), "Education Level": (420, 378),
+POS = {"Employee": (760, 150), "Job Role": (420, 150), "Education Field": (420, 274), "Education Level": (420, 378),
        "Marital Status": (420, 482), "Business Travel": (420, 586), "Gender": (420, 690),
        "Job Level": (1270, 150), "Over Time": (1270, 246), "Stock Option Level": (1270, 342), "Age Band": (1270, 438), "Tenure Band": (1270, 594),
        "Income Band": (1270, 750), "Rating Scale": (420, 900), "Employee Risk Flag": (1050, 900), "Risk Flag": (1360, 1010), "_Measures": (60, 900)}
 # relationship -> (side on the many table, share, side on the one table, share); a share of None is worked out so the line is straight
-EDGES = {("Job Role", "Department Key"): ("left", .5, "right", .5),
-         ("Employee Risk Flag", "Employee Key"): ("top", .5, "bottom", .88), ("Employee Risk Flag", "Risk Flag Key"): ("right", .5, "left", .5)}
+EDGES = {("Employee Risk Flag", "Employee Key"): ("top", .5, "bottom", .88), ("Employee Risk Flag", "Risk Flag Key"): ("right", .5, "left", .5)}
 for _n in ["Job Role", "Education Field", "Education Level", "Marital Status", "Business Travel", "Gender"]:
     EDGES[("Employee", _n + " Key")] = ("left", None, "right", .5)
 for _n in ["Job Level", "Over Time", "Stock Option Level", "Age Band", "Tenure Band", "Income Band"]:

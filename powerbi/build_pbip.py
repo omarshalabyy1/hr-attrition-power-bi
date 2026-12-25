@@ -29,7 +29,7 @@ st = L.Style(brand)
 NAME = "hr-attrition"
 REP, SEM = HERE / f"{NAME}.Report", HERE / f"{NAME}.SemanticModel"
 BASE_THEME, CUSTOM_THEME = "CY26SU09", "HrAttritionTheme.json"
-OUTPUT = str((ROOT / "output").resolve()) + "\\"
+OUTPUT = str((ROOT / "output").absolute()) + "\\"
 
 
 # ================================================================== semantic model
@@ -119,15 +119,13 @@ TABLES = [
     dim("Risk Flag", "dim_risk_flag.csv", "risk_flag_key", "Risk Flag", "Name of the warning sign, for example Overtime or Single.", "One row per risk flag (six).",
         "The six warning signs behind the early-warning list. An employee with three or more of them is flagged.", sort_by_key=True,
         extra=[col("Risk Flag Rule", "string", "risk_flag_rule", False, None, TEXT, desc="The rule that gives the flag, in words, for example Works overtime.")]),
-    dim("Department", "dim_department.csv", "department_key", "Department", "The department: Human Resources, R&D or Sales.", "One row per department (three).",
-        "The three departments. A department has several job roles; Job Role points to it."),
     csv_table("Job Role", "dim_job_role.csv", [
         key("Job Role Key", "job_role_key", "Surrogate key of the department and job role pair."),
-        fk("Department Key", "department_key", "Department"),
+        col("Department", "string", "department", False, None, TEXT, desc="The department of the role: Human Resources, R&D or Sales."),
         col("Job Role", "string", "job_role", False, None, TEXT, desc="The job title, for example Sales Representative. Manager appears in all three departments, so the key is the pair, not the title: "
                                                                           "a chart by Job Role adds the three Manager rows together.")],
         "Dimension", "One row per department and job role pair (eleven: nine titles, with Manager in three departments).",
-        "The job roles, each in its department (Department > Job Role). Employee points to the job role; the department follows from it."),
+        "The job roles, each with its department (Department > Job Role). Employee points to the job role, so department is one hop from the fact."),
     dim("Education Field", "dim_education_field.csv", "education_field_key", "Education Field", "Field of study, for example Life Sciences or Medical.",
         "One row per field of study (six).", "The six fields of study."),
     dim("Education Level", "dim_education_level.csv", "education_level_key", "Education Level",
@@ -161,7 +159,7 @@ TABLES = [
      "m": "let\n    Source = #table ( type table [Column1 = text], {} )\nin\n    Source", "measures": MEASURES},
 ]
 # (many table, column, one table, column[, active][, both directions])
-REL = [("Employee", "Job Role Key", "Job Role", "Job Role Key"), ("Job Role", "Department Key", "Department", "Department Key"),
+REL = [("Employee", "Job Role Key", "Job Role", "Job Role Key"),
        ("Employee", "Education Field Key", "Education Field", "Education Field Key"), ("Employee", "Education Level Key", "Education Level", "Education Level Key"),
        ("Employee", "Marital Status Key", "Marital Status", "Marital Status Key"), ("Employee", "Business Travel Key", "Business Travel", "Business Travel Key"),
        ("Employee", "Gender Key", "Gender", "Gender Key"), ("Employee", "Job Level Key", "Job Level", "Job Level Key"),
@@ -170,6 +168,8 @@ REL = [("Employee", "Job Role Key", "Job Role", "Job Role Key"), ("Job Role", "D
        ("Employee", "Income Band Key", "Income Band", "Income Band Key")]
 REL += [("Employee", f"{n} Key", "Rating Scale", "Rating Key", active) for n, active in RATING_ROLES]
 REL += [("Employee Risk Flag", "Employee Key", "Employee", "Employee Key", True, True), ("Employee Risk Flag", "Risk Flag Key", "Risk Flag", "Risk Flag Key")]
+roles = {t["name"]: t["role"] for t in TABLES}
+assert all(roles[r_[0]] == "Bridge" or (roles[r_[0]] == "Fact" and roles[r_[2]] == "Dimension") for r_ in REL), "star schema: fact to dimension, or from the bridge"
 
 dax = ["// Every measure of the model. Written by build_pbip.py from powerbi/measures.py; edit that file, not this one.",
        "// DAX has not been run in an engine: the values to expect are in 06-checks.md.", ""]
@@ -356,7 +356,7 @@ def comparison_filter(name, entity, prop, kind, literal):
                                                                "Right": {"Literal": {"Value": literal}}}}}]}}
 
 
-SL_DEPT = dict(name="slicerDepartment", entity="Department", prop="Department", header="Department", w=200, sync="Department")
+SL_DEPT = dict(name="slicerDepartment", entity="Job Role", prop="Department", header="Department", w=200, sync="Department")
 SL_GENDER = dict(name="slicerGender", entity="Gender", prop="Gender", header="Gender", w=150, sync="Gender")
 COL = lambda e, p: column(e, p)
 RATE = "Attrition Rate %"
@@ -367,7 +367,7 @@ k, kr = kpis([("Headcount", "Employees", 0), ("Leavers", "Leavers", 0), (RATE, "
               ("High-Risk Active Employees", "At risk now", 0)])
 r = row_rects([338, 338, 340], Y1, H1) + row_rects([516, 516], Y2, H2)
 vis = frame("pg01Overview", "How many people leave?", "Headcount, leavers and the attrition rate, and which groups lose the most", [SL_DEPT, SL_GENDER]) + k + [
-    donut(chart(st, "barDepartment", "clusteredBarChart", *at(r[0], 2000), "Where do the leavers come from?", COL("Department", "Department"), ["Leavers"],
+    donut(chart(st, "barDepartment", "clusteredBarChart", *at(r[0], 2000), "Where do the leavers come from?", COL("Job Role", "Department"), ["Leavers"],
           labels=L.data_labels(True), colours=[DATA[0]])),
     ref_line(reshape(chart(st, "colTenure", "lineChart", *at(r[1], 2001), "Do people leave early?", COL("Tenure Band", "Tenure Band"), [RATE],
           sort_by=COL("Tenure Band", "Tenure Band Key"), descending=False, labels=L.data_labels(True, decimals=1), colours=[DATA[0]]), "areaChart")),
@@ -389,7 +389,7 @@ vis = frame("pg02Where", "Where do people leave?", "Department, job role, field 
           labels=L.data_labels(True, decimals=1), colours=[DATA[1]])),
     label_left(ref_line(chart(st, "barTravel", "columnChart", *at(r[2], 2002), "Does travel matter?", COL("Business Travel", "Business Travel"), [RATE],
           sort_by=COL("Business Travel", "Business Travel Key"), descending=False, labels=L.data_labels(True, decimals=1), colours=[DATA[1]]))),
-    small_images(show_as(matrix(st, "tbRoles", *at(r[3], 2003), "Department and job role in numbers", [COL("Department", "Department"), COL("Job Role", "Job Role")],
+    small_images(show_as(matrix(st, "tbRoles", *at(r[3], 2003), "Department and job role in numbers", [COL("Job Role", "Department"), COL("Job Role", "Job Role")],
                    [("Headcount", "Employees"), ("Leavers", "Leavers"), (RATE, "Attrition rate"), ("Attrition Bar SVG", "Against company")], vtype="tableEx", sort_measure=RATE), {}))]
 PAGES.append(("pg02Where", "Where", vis, kr + r, ["users", "user-minus", "percent", "gauge"]))
 
@@ -437,7 +437,7 @@ vis = frame("pg05WhoIsNext", "Who is likely to leave next?", "Six warning signs:
     small_images(show_as(matrix(st, "tbFlags", *at(r[1], 2001), "Which warning sign says the most?", [COL("Risk Flag", "Risk Flag")],
                    [("Headcount", "With it"), ("Leavers", "Left"), (RATE, "Attrition rate"), ("Attrition Bar SVG", "vs company")], vtype="tableEx", sort_measure=RATE), {})),
     small_images(show_as(matrix(st, "tbCallList", *at(r[2], 2002), "Call list: current employees with three or more flags, most flags first",
-                   [COL("Employee", "Employee Number"), COL("Department", "Department"), COL("Job Role", "Job Role"), COL("Job Level", "Job Level"),
+                   [COL("Employee", "Employee Number"), COL("Job Role", "Department"), COL("Job Role", "Job Role"), COL("Job Level", "Job Level"),
                     COL("Employee", "Monthly Income"), COL("Employee", "Years At Company"), COL("Employee", "Risk Flag Count")], [("Risk Flag Dots SVG", "Flag dots")],
                    vtype="tableEx", sort_field=COL("Employee", "Risk Flag Count"), filters=CALL_FILTERS),
             {"Employee Number": "Employee", "Monthly Income": "Monthly income", "Years At Company": "Years at company", "Risk Flag Count": "Flags"}))]
@@ -607,13 +607,13 @@ for r_ in REL:
     active = len(r_) < 5 or r_[4]
     both = len(r_) == 6 and r_[5]
     md.append(f"| `{r_[0]}`[{r_[1]}] | `{r_[2]}`[{r_[3]}] | many to one | {'both (bridge only)' if both else 'single, one to many'} | {'yes' if active else 'no'} |")
-md += ["", "Filter paths: a filter on a department reaches `Job Role` and from there `Employee`; any other dimension reaches `Employee` directly. A filter on `Risk Flag` reaches `Employee Risk Flag` and, "
-       "through the both-directions relationship, the employees who carry the flag. No two tables are joined by two active paths: `Department` reaches `Employee` only through `Job Role`, "
-       "and `Risk Flag` reaches it only through the bridge.", "",
+md += ["", "Filter paths: every dimension is one hop from `Employee` (department is a column of `Job Role`). A filter on `Risk Flag` reaches `Employee Risk Flag` and, "
+       "through the both-directions relationship, the employees who carry the flag. No two tables are joined by two active paths, and `Risk Flag` "
+       "reaches `Employee` only through the bridge.", "",
        "## Hierarchy: Department > Job Role (M4)", "",
        f"Each job role sits in one department except **Manager, which is in all {ctl['manager_role_departments']} departments** (checked in the source). So `Job Role` is keyed on the department and role pair "
-       f"({ctl['job_role_rows']} rows, nine titles) and points to `Department`; `Employee` points to the job role and the department follows. A chart by `Job Role` groups the three Manager rows by their text, "
-       "so it still shows one Manager bar. A chain of two hops, no more.", "",
+       f"({ctl['job_role_rows']} rows, nine titles) and carries `Department` as a column; `Employee` points to the job role. A chart by `Job Role` groups the three Manager rows by their text, "
+       "so it still shows one Manager bar. One dimension, one hop.", "",
        "## The bridge: Employee Risk Flag (M6)", "",
        f"The many-to-many: an employee carries zero to six of the six risk flags (overtime, single, job level 1, no stock options, two years or less at the company, environment satisfaction 1) and a flag applies to many employees. "
        f"The bridge has {ctl['bridge_rows']:,} rows, one per employee and flag that applies, and is the only way to ask *which flag says the most*. `Risk Flag Count` on `Employee` is the count of those rows "
@@ -649,8 +649,8 @@ md += [f"| `{t['name']}` | {usage[t['name']][0]} | {usage[t['name']][1]} |" if t
 md += ["", "A table with 0 and 0 would have to go. `Employee Risk Flag` has no measure and no visual of its own: it is kept because the `Risk Flag` table filters the employees through it "
        "(the flag matrix and the flag count both depend on the relationship), a documented relationship (M10).", "",
        "## Trade-off", "",
-       f"The old model had one fact and seven dimensions. This one has {len(TABLES) - 1} tables and {len(REL)} relationships, so department and job role are two hops from the fact instead of one, "
-       "and the flag question needs a bridge with a both-directions relationship. The gain is that every attribute is defined once with a description, the bands and flags are written down, "
+       f"The old model had one fact and seven dimensions. This one has {len(TABLES) - 1} tables and {len(REL)} relationships, and the department name repeats on the eleven `Job Role` rows so that it is one hop from the fact. "
+       "The flag question needs a bridge with a both-directions relationship. The gain is that every attribute is defined once with a description, the bands and flags are written down, "
        "and the flag question can be asked per flag. No speed claim is made: nothing was timed, and the data is small (1,470 rows).", "",
        "## Tables", ""]
 for t in TABLES:

@@ -113,7 +113,7 @@ A second version of the report sits beside the finished `.pbix`, built from the 
 | `Employee` | Fact | employee (one snapshot, no dates) | 1,470 |
 | `Employee Risk Flag` | Bridge | employee and risk flag that applies | 2,686 |
 | `Risk Flag` | Dimension | risk flag | 6 |
-| `Department` > `Job Role` | Dimensions (hierarchy) | department; department and job role pair | 3; 11 |
+| `Job Role` | Dimension (`Department` > `Job Role`) | department and job role pair | 11 |
 | `Education Field`, `Education Level` | Dimensions | field of study; education level | 6; 5 |
 | `Marital Status`, `Business Travel`, `Gender`, `Over Time` | Dimensions | value | 3, 3, 2, 2 |
 | `Job Level`, `Stock Option Level` | Dimensions | level | 5; 4 |

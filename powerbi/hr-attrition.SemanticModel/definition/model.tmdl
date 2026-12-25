@@ -8,12 +8,11 @@ model Model
 		returnErrorValuesAsNull
 
 annotation __PBI_TimeIntelligenceEnabled = 0
-annotation PBI_QueryOrder = ["OutputFolder", "Employee", "Employee Risk Flag", "Risk Flag", "Department", "Job Role", "Education Field", "Education Level", "Marital Status", "Business Travel", "Gender", "Job Level", "Over Time", "Stock Option Level", "Age Band", "Tenure Band", "Income Band", "Rating Scale", "_Measures"]
+annotation PBI_QueryOrder = ["OutputFolder", "Employee", "Employee Risk Flag", "Risk Flag", "Job Role", "Education Field", "Education Level", "Marital Status", "Business Travel", "Gender", "Job Level", "Over Time", "Stock Option Level", "Age Band", "Tenure Band", "Income Band", "Rating Scale", "_Measures"]
 
 ref table Employee
 ref table 'Employee Risk Flag'
 ref table 'Risk Flag'
-ref table Department
 ref table 'Job Role'
 ref table 'Education Field'
 ref table 'Education Level'

@@ -56,8 +56,7 @@ def read(name):
 def from_model():
     """The same rows rebuilt by joining the fact to the dimensions on the surrogate keys; the flags come from the bridge."""
     look = lambda file, key, col: {r[key]: r[col] for r in read(file)}
-    dept = look("dim_department.csv", "department_key", "department")
-    role = {r["job_role_key"]: (r["job_role"], dept[r["department_key"]]) for r in read("dim_job_role.csv")}
+    role = {r["job_role_key"]: (r["job_role"], r["department"]) for r in read("dim_job_role.csv")}
     ot = look("dim_over_time.csv", "over_time_key", "over_time")
     marital = look("dim_marital_status.csv", "marital_status_key", "marital_status")
     field = look("dim_education_field.csv", "education_field_key", "education_field")

@@ -125,11 +125,14 @@ for name, dim, key in [("job_role", job_role, "job_role_key"), ("education_field
 need(job_role.duplicated(["department_key", "job_role"]).sum() == 0, "a department and role pair repeats")
 need(set(job_role["department_key"]) == set(department["department_key"]), "a department has no role")
 
-tables = {"fact_employee": fact, "bridge_employee_risk_flag": bridge, "dim_risk_flag": risk_flag, "dim_department": department, "dim_job_role": job_role,
+# department is a column of Job Role, not a table of its own (star schema: one hop from the fact)
+dim_job_role = job_role.assign(department=roles["Department"].values)[["job_role_key", "department", "job_role"]]
+tables = {"fact_employee": fact, "bridge_employee_risk_flag": bridge, "dim_risk_flag": risk_flag, "dim_job_role": dim_job_role,
           "dim_education_field": education_field, "dim_education_level": education_level, "dim_marital_status": marital_status,
           "dim_business_travel": business_travel, "dim_gender": gender, "dim_job_level": job_level, "dim_over_time": over_time,
           "dim_stock_option_level": stock_option_level, "dim_age_band": age_band, "dim_tenure_band": tenure_band, "dim_income_band": income_band,
           "dim_rating_scale": rating_scale}
+(OUT / "dim_department.csv").unlink(missing_ok=True)  # folded into dim_job_role
 for name, t in tables.items():
     t.to_csv(OUT / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
 numbers = {"source": "IBM HR Analytics Employee Attrition, 1,470 rows, 35 columns", "table_rows": {n: len(t) for n, t in tables.items()},
